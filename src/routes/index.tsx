@@ -24,10 +24,6 @@ const offerings = [
   { id: "transformation", name: "Organizational Transformation", program: "Business & Beyond™", promise: "Transform how your team thinks, collaborates, and creates results.", description: "Develop the collective capabilities needed to navigate change and achieve ambitious goals.", action: "Explore Team Transformation", icon: Network },
 ];
 
-function SectionLabel({ number, children }: { number: string; children: string }) {
-  return <div className="section-number"><span>{number}</span>{children}</div>;
-}
-
 function Index() {
   const [contact, setContact] = useState(false);
   const [interest, setInterest] = useState(false);
@@ -39,7 +35,6 @@ function Index() {
     <main>
       <section className="hero" aria-labelledby="hero-title">
         <div className="page-width hero-content">
-          <div className="eyebrow">Executive coaching · Regenerative leadership</div>
           <h1 id="hero-title">Leadership<br />Beyond Business<br /><em>as Usual.</em></h1>
           <p className="hero-subtitle">Develop the leader. Transform the organization.</p>
           <p className="hero-description">Executive coaching and regenerative leadership development for ambitious leaders and teams ready to navigate complexity, challenge conventional thinking, and create lasting impact.</p>
@@ -51,22 +46,21 @@ function Index() {
       </section>
 
       <section className="section challenge" id="challenge"><div className="page-width challenge-layout">
-        <div><SectionLabel number="01">The challenge</SectionLabel><h2>The World Has Changed.<br />Has the Way We Lead?</h2></div>
+        <div><h2>The World Has Changed.<br />Has the Way We Lead?</h2></div>
         <div className="prose challenge-copy"><p>Yesterday's leadership playbooks weren't designed for today's complexity.</p><p>When teams operate in silos, react instead of anticipate, or struggle to turn ambition into action, more training isn't always the answer.</p><strong>Sometimes, what got you here won't get you where you're going.</strong></div>
       </div></section>
 
       <section className="section" id="work"><div className="page-width">
-        <SectionLabel number="02">Ways to work together</SectionLabel>
         <div className="services-title"><h2>Your Leadership. Your Team.<br />Your Next Chapter.</h2><span className="small-note">Three pathways. Lasting possibilities.</span></div>
-        <div className="service-grid">{offerings.map((service, i) => <article className="service-card" id={service.id} key={service.id}>
-          <div className="service-top"><service.icon className="service-icon" strokeWidth={1.2} /><span>0{i + 1}</span></div>
+        <div className="service-grid">{offerings.map((service) => <article className="service-card" id={service.id} key={service.id}>
+          <div className="service-top"><service.icon className="service-icon" strokeWidth={1.2} /></div>
           <h3>{service.name}</h3><p className="program">{service.program}</p><p className="service-promise">{service.promise}</p><p className="service-description">{service.description}</p>
           <Button variant="text" onClick={() => { setResources(false); setInterest(service.id === "community"); setContact(true); }}>{service.action}<ArrowUpRight /></Button>
         </article>)}</div>
       </div></section>
 
       <section className="section approach" id="approach"><div className="page-width approach-layout">
-        <div><SectionLabel number="03">The Learning2LEAD difference</SectionLabel><h2>Build Capacity.<br /><span>Not Dependency.</span></h2>
+        <div><h2>Build Capacity.<br /><span>Not Dependency.</span></h2>
           <div className="capacity-visual" aria-label="Self and systems"><div className="capacity-symbol" aria-hidden="true"><i /><i /><i /><i /></div><span>Self</span><span className="connector" /><span>AND</span><span className="connector" /><span>Systems</span></div>
         </div>
         <div className="prose approach-copy"><p>Traditional leadership development often focuses on providing more information, tools, and answers.</p><p>Learning2LEAD takes a different approach.</p><p>By developing both the leader and the systems they influence, Janet helps build the thinking, judgment, and capabilities needed to create lasting change.</p><p className="approach-statement">Because transformation isn't something someone does for you. It's something you develop the capacity to create.</p><Button variant="text" onClick={() => goToSection("janet")}>Discover My Approach <ArrowRight /></Button></div>
@@ -74,7 +68,7 @@ function Index() {
 
       <section className="section" id="janet"><div className="page-width">
         <div className="janet-layout"><div className="janet-photo-wrap"><img className="janet-photo" src={janet.url} alt="Janet Macaluso smiling" loading="lazy" /><div className="photo-label"><span>Janet Macaluso</span>A different perspective on leadership.</div></div>
-          <div className="janet-copy"><SectionLabel number="04">Meet Janet</SectionLabel><h2>Meet Janet Macaluso.</h2><p className="janet-role">Executive. Educator. Coach.<br />Challenger of Business as Usual.</p><div className="prose"><p>With decades of experience developing global executives and leadership teams, Janet combines deep organizational expertise with a distinctive regenerative approach to leadership development.</p><p>Her background includes Harvard, Pepperdine, and extensive experience in corporate leadership and organizational development.</p></div><Button variant="text" asChild><a href="https://learning2lead.com/meetjanet" target="_blank" rel="noreferrer">Meet Janet <ArrowUpRight /></a></Button></div>
+          <div className="janet-copy"><h2>Meet Janet Macaluso.</h2><p className="janet-role">Executive. Educator. Coach.<br />Challenger of Business as Usual.</p><div className="prose"><p>With decades of experience developing global executives and leadership teams, Janet combines deep organizational expertise with a distinctive regenerative approach to leadership development.</p><p>Her background includes Harvard, Pepperdine, and extensive experience in corporate leadership and organizational development.</p></div><Button variant="text" asChild><a href="https://learning2lead.com/meetjanet" target="_blank" rel="noreferrer">Meet Janet <ArrowUpRight /></a></Button></div>
         </div>
         <div className="testimonials"><h3 className="testimonials-label">What Leaders Are Saying</h3><div className="quote-grid">
           <blockquote><span className="quote-mark" aria-hidden="true">“</span><p>Janet is one of the few people who can tie together cutting-edge methods and make them so practical.</p><cite>— Cindy Reiss-Clark, Senior Executive</cite></blockquote>
