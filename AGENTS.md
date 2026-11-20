@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep the initial experience in the index route with reusable homepage navigation; defer other internal content routes until requested, so this phase remains homepage-only.
+- Use semantic global style tokens and editorial Button variants for the brand, so all homepage controls remain consistent.
+- Keep uploaded/downloaded photographs in CDN asset pointers, so authentic media does not enlarge the repository.
