@@ -265,4 +265,48 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .work-offering-copy .editorial-button { max-width: 100%; height: auto; min-height: 49px; white-space: normal; text-align: left; gap: 12px; padding: 15px 18px; }
   .work-conversation { max-width: 100%; }
 }
+.approach-hero .work-hero-content { padding-block: 85px; }
+.approach-hero h1 { max-width: 820px; }
+.approach-hero .work-subtitle { max-width: 650px; line-height: 1.7; margin-bottom: 0; }
+.approach-introduction { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; padding-block: 65px; }
+.approach-editorial-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; }
+.my-approach-page .section h2 { margin: 0 0 26px; }
+.my-approach-page .prose strong { font-weight: 500; color: var(--foreground); }
+.approach-deck { font-family: var(--font-display); font-size: 19px; line-height: 1.7; max-width: 450px; }
+.prose .approach-emphasis { font-family: var(--font-display); font-size: 18px; line-height: 1.7; font-weight: 500; color: var(--foreground); }
+.approach-philosophy, .approach-possibilities { background: var(--ivory); }
+.approach-systems { border-bottom: 1px solid var(--border); }
+.approach-methodology-intro { align-items: center; margin-bottom: 45px; }
+.approach-discipline { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; padding-block: 42px; border-top: 1px solid var(--border); }
+.approach-discipline-heading { display: flex; align-items: flex-start; gap: 22px; }
+.approach-discipline-heading svg { width: 30px; height: 30px; flex-shrink: 0; color: var(--primary); margin-top: 4px; }
+.approach-discipline:nth-child(even) .approach-discipline-heading svg { color: var(--brand-blue); }
+.approach-discipline h3 { font-size: 25px; line-height: 1.4; max-width: 350px; }
+.approach-summary { font-family: var(--font-display); font-size: 25px; line-height: 1.6; max-width: 850px; margin: 35px auto 0; text-align: center; }
+.approach-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 50px; margin-block: 48px; }
+.approach-outcomes article { border-top: 1px solid var(--border); padding-block: 30px; }
+.approach-outcomes h3 { font-size: 22px; line-height: 1.45; margin-bottom: 15px; }
+.approach-book .editorial-button { margin-top: 30px; }
+.my-approach-page .final-inner > div:first-child { max-width: 700px; }
+.my-approach-page .final-inner > div:first-child p { max-width: 660px; margin-top: 18px; }
+.my-approach-page .final-inner .approach-final-statement { font-family: var(--font-display); font-size: 18px; opacity: 1; }
+@media (max-width: 1000px) {
+  .approach-introduction, .approach-editorial-layout, .approach-discipline { gap: 55px; }
+  .approach-outcomes { grid-template-columns: repeat(2, 1fr); gap: 0 35px; }
+}
+@media (max-width: 700px) {
+  .approach-hero .work-hero-content { padding-block: 45px; }
+  .approach-introduction, .approach-editorial-layout, .approach-discipline { grid-template-columns: 1fr; gap: 30px; }
+  .approach-introduction { padding-block: 40px; }
+  .approach-deck { font-size: 17px; }
+  .prose .approach-emphasis { font-size: 16px; }
+  .approach-discipline { padding-block: 32px; gap: 20px; }
+  .approach-discipline-heading { gap: 16px; }
+  .approach-discipline h3 { font-size: 22px; }
+  .approach-summary { font-size: 20px; text-align: left; }
+  .approach-outcomes { grid-template-columns: 1fr; margin-block: 30px; }
+  .approach-outcomes article { padding-block: 24px; }
+  .approach-outcomes h3 { font-size: 21px; }
+  .my-approach-page .final-inner .approach-final-statement { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }

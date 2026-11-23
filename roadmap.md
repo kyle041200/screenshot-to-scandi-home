@@ -12,3 +12,8 @@
 - [x] Connect homepage navigation and offering links to the page.
 - [x] Verify desktop/mobile navigation and deferred conversation controls.
 - [ ] Activate interest-list registration — registration destination not supplied; existing coming-soon message retained.
+
+# My Approach
+- [x] Build all seven supplied sections without heading labels or decorative numbers.
+- [x] Connect header, footer, and homepage approach links to the new page.
+- [x] Verify the page, book link, and deferred conversation controls on desktop and mobile.

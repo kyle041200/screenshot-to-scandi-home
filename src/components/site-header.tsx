@@ -25,7 +25,7 @@ export function SiteHeader({ onContact, onResources }: { onContact: () => void; 
           <Button variant="nav" asChild><Link to="/work-with-me" hash="transformation" onClick={closeMenus}><span>Team Transformation Coaching<small>Beyond Business as Usual</small></span><ArrowUpRight /></Link></Button>
         </div>}
       </div>
-      <Button variant="nav" asChild><Link to="/" hash="approach" onClick={closeMenus}>My Approach</Link></Button>
+      <Button variant="nav" asChild><Link to="/my-approach" onClick={closeMenus}>My Approach</Link></Button>
       <Button variant="nav" asChild><Link to="/" hash="janet" onClick={closeMenus}>Meet Janet</Link></Button>
       <Button variant="nav" onClick={() => { setMobile(false); onResources(); }}>Insights & Resources</Button>
       <Button variant="nav" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">The Book</a></Button>

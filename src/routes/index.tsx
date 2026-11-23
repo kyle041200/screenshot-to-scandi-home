@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, UserRound, UsersRound, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { SiteHeader, goToSection } from "@/components/site-header";
+import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import janet from "@/assets/janet.asset.json";
 
@@ -41,7 +41,7 @@ function Index() {
           <h1 id="hero-title">Leadership<br />Beyond Business<br /><em>as Usual.</em></h1>
           <p className="hero-subtitle">Develop the leader. Transform the organization.</p>
           <p className="hero-description">Executive coaching and regenerative leadership development for ambitious leaders and teams ready to navigate complexity, challenge conventional thinking, and create lasting impact.</p>
-          <div className="hero-actions"><Button variant="editorial" onClick={openContact}>Let's Talk <ArrowUpRight /></Button><Button variant="text" onClick={() => goToSection("approach")}>Explore My Approach <ArrowRight /></Button></div>
+          <div className="hero-actions"><Button variant="editorial" onClick={openContact}>Let's Talk <ArrowUpRight /></Button><Button variant="text" asChild><Link to="/my-approach">Explore My Approach <ArrowRight /></Link></Button></div>
           <div className="hero-bottom"><ArrowDown /> A different way to think. A different way to lead.</div>
         </div>
         <img className="hero-photo" src={janet.url} alt="Janet Macaluso, founder of Learning2LEAD" fetchPriority="high" />
@@ -66,7 +66,7 @@ function Index() {
         <div><h2>Build Capacity.<br /><span>Not Dependency.</span></h2>
           <div className="capacity-visual" aria-label="Self and systems"><div className="capacity-symbol" aria-hidden="true"><i /><i /><i /><i /></div><span>Self</span><span className="connector" /><span>AND</span><span className="connector" /><span>Systems</span></div>
         </div>
-        <div className="prose approach-copy"><p>Traditional leadership development often focuses on providing more information, tools, and answers.</p><p>Learning2LEAD takes a different approach.</p><p>By developing both the leader and the systems they influence, Janet helps build the thinking, judgment, and capabilities needed to create lasting change.</p><p className="approach-statement">Because transformation isn't something someone does for you. It's something you develop the capacity to create.</p><Button variant="text" onClick={() => goToSection("janet")}>Discover My Approach <ArrowRight /></Button></div>
+        <div className="prose approach-copy"><p>Traditional leadership development often focuses on providing more information, tools, and answers.</p><p>Learning2LEAD takes a different approach.</p><p>By developing both the leader and the systems they influence, Janet helps build the thinking, judgment, and capabilities needed to create lasting change.</p><p className="approach-statement">Because transformation isn't something someone does for you. It's something you develop the capacity to create.</p><Button variant="text" asChild><Link to="/my-approach">Discover My Approach <ArrowRight /></Link></Button></div>
       </div></section>
 
       <section className="section" id="janet"><div className="page-width">

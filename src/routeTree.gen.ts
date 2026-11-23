@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MyApproachRouteImport } from './routes/my-approach'
 import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyApproachRoute = MyApproachRouteImport.update({
+  id: '/my-approach',
+  path: '/my-approach',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkWithMeRoute = WorkWithMeRouteImport.update({
@@ -25,27 +31,31 @@ const WorkWithMeRoute = WorkWithMeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work-with-me'
+  fullPaths: '/' | '/my-approach' | '/work-with-me'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work-with-me'
-  id: '__root__' | '/' | '/work-with-me'
+  to: '/' | '/my-approach' | '/work-with-me'
+  id: '__root__' | '/' | '/my-approach' | '/work-with-me'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MyApproachRoute: typeof MyApproachRoute
   WorkWithMeRoute: typeof WorkWithMeRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-approach': {
+      id: '/my-approach'
+      path: '/my-approach'
+      fullPath: '/my-approach'
+      preLoaderRoute: typeof MyApproachRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work-with-me': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MyApproachRoute: MyApproachRoute,
   WorkWithMeRoute: WorkWithMeRoute,
 }
 export const routeTree = rootRouteImport

@@ -19,4 +19,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/work-with-me").at(-1)?.routeId).toBe("/work-with-me");
   });
+
+  it("matches the My Approach page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/my-approach").at(-1)?.routeId).toBe("/my-approach");
+  });
 });
