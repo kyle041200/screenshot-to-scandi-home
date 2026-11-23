@@ -6,3 +6,9 @@
 - [x] Export the supplied logo as a JPG and install a matching symbol favicon.
 - [x] Add transparent PNG logo/favicon exports and a larger maximum-quality JPG; source resolution limits remain.
 - [ ] Connect Let's Talk to a booking link — deferred by user; booking URL not supplied.
+
+# Work With Me
+- [x] Build the supplied five-section page without heading labels or decorative numbers.
+- [x] Connect homepage navigation and offering links to the page.
+- [x] Verify desktop/mobile navigation and deferred conversation controls.
+- [ ] Activate interest-list registration — registration destination not supplied; existing coming-soon message retained.

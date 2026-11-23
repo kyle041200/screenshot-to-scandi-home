@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application structure
-- Keep the initial experience in the index route with reusable homepage navigation; defer other internal content routes until requested, so this phase remains homepage-only.
+- Keep the homepage in the index route and requested content pages in separate routes; share header and footer navigation so page links stay consistent.
 - Use semantic global style tokens and editorial Button variants for the brand, so all homepage controls remain consistent.
 - Keep uploaded/downloaded photographs in CDN asset pointers, so authentic media does not enlarge the repository.
 - Keep the favicon as a small real PNG in public, derived from the supplied logo symbol, so browser tabs remain recognizable.

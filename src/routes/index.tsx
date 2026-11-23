@@ -1,9 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, UserRound, UsersRound, Network } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { Brand, SiteHeader, goToSection } from "@/components/site-header";
+import { SiteHeader, goToSection } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import janet from "@/assets/janet.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/")({
     { property: "og:description", content: "Executive coaching and regenerative leadership development with Janet Macaluso. Build capacity, not dependency." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
+    { property: "og:image", content: janet.url },
+    { name: "twitter:image", content: janet.url },
   ] }),
   component: Index,
 });
@@ -55,7 +58,7 @@ function Index() {
         <div className="service-grid">{offerings.map((service) => <article className="service-card" id={service.id} key={service.id}>
           <div className="service-top"><service.icon className="service-icon" strokeWidth={1.2} /></div>
           <h3>{service.name}</h3><p className="program">{service.program}</p><p className="service-promise">{service.promise}</p><p className="service-description">{service.description}</p>
-          <Button variant="text" onClick={() => { setResources(false); setInterest(service.id === "community"); setContact(true); }}>{service.action}<ArrowUpRight /></Button>
+          <Button variant="text" asChild><Link to="/work-with-me" hash={service.id}>{service.action}<ArrowUpRight /></Link></Button>
         </article>)}</div>
       </div></section>
 
@@ -78,7 +81,7 @@ function Index() {
 
       <section className="final-cta" id="conversation"><div className="page-width final-inner"><div><h2>Ready to Lead Beyond<br />Business as Usual?</h2><p>Whether you're navigating your next chapter or working to transform your leadership team, meaningful change starts with a conversation.</p></div><Button variant="editorial" onClick={openContact}>Let's Talk <ArrowUpRight /></Button></div></section>
     </main>
-    <footer className="site-footer"><div className="page-width"><div className="footer-top"><Brand /><nav className="footer-links" aria-label="Footer navigation"><Button variant="nav" onClick={() => goToSection("work")}>Work With Me</Button><Button variant="nav" onClick={() => goToSection("approach")}>My Approach</Button><Button variant="nav" onClick={() => goToSection("janet")}>Meet Janet</Button><Button variant="nav" onClick={openResources}>Insights & Resources</Button><Button variant="nav" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">The Book</a></Button><Button variant="nav" onClick={openContact}>Contact <ArrowUpRight /></Button></nav></div><div className="footer-bottom"><span>© 2026 Learning2LEAD. All rights reserved.</span><span>Leadership Beyond Business as Usual.</span></div></div></footer>
+    <SiteFooter onContact={openContact} onResources={openResources} />
     <Dialog open={contact} onOpenChange={setContact}><DialogContent className="booking-dialog"><DialogTitle>{resources ? "Insights & Resources" : interest ? "Being & Becoming™" : "Let's start a conversation."}</DialogTitle><DialogDescription>{resources ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : interest ? "The leadership community is taking shape. Interest-list registration will be available soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription></DialogContent></Dialog>
   </>;
 }
