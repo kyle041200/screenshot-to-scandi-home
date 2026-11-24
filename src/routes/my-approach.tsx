@@ -108,7 +108,6 @@ function MyApproach() {
 
       <section className="section approach-systems" aria-labelledby="systems-title"><div className="page-width approach-editorial-layout">
         <div><h2 id="systems-title">Develop Yourself.<br />Transform Your Systems.</h2><p className="approach-deck">Because leadership never happens in isolation.</p>
-          <div className="capacity-visual" aria-label="Self and systems"><div className="capacity-symbol" aria-hidden="true"><i /><i /><i /><i /></div><span>Self</span><span className="connector" /><span>AND</span><span className="connector" /><span>Systems</span></div>
           <img className="approach-systems-diagram" src={selfSystemsModel.url} alt="DevelopmentALL model: the leader at the center, connected to organization, team, customers, systems, stakeholders, and community" />
         </div>
         <div className="prose">
