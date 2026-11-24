@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const resourceItems = [
   { title: "Articles & Insights", description: "Fresh perspectives on leadership, change, and regenerative thinking.", icon: BookOpen },
-  { title: "Free Leadership Tools", description: "Self-assessments, reflection exercises, and practical resources.", icon: Download },
+  { title: "Free Leadership Tools", description: "Self-assessments, reflection exercises, and practical resources.", icon: Download, to: "/free-leadership-tools" as const },
   { title: "Videos & Learning", description: "Short lessons and conversations exploring leadership beyond business as usual.", icon: Video },
   { title: "Client Experiences", description: "Real stories of leadership development and organizational transformation.", icon: Users },
   { title: "Janet's Newsletter", description: "New ideas and reflections delivered through Substack.", icon: Mail },
@@ -39,10 +39,16 @@ export function SiteHeader({ onContact, onResources }: { onContact: () => void; 
       <div className="work-menu">
         <Button variant="nav" onClick={() => { setResources(!resources); setServices(false); }} aria-expanded={resources} aria-controls="resources-menu">Insights & Resources <ChevronDown className={resources ? "rotate-180" : ""} /></Button>
         {resources && <div className="services-menu resources-menu" id="resources-menu">
-          {resourceItems.map(({ title, description, icon: Icon }) => (
-            <Button key={title} variant="nav" onClick={() => { closeMenus(); onResources(); }}>
-              <span className="resource-menu-item"><Icon className="resource-menu-icon" aria-hidden="true" /><span><strong>{title}</strong><small>{description}</small></span></span>
-            </Button>
+          {resourceItems.map(({ title, description, icon: Icon, to }) => (
+            to ? (
+              <Button key={title} variant="nav" asChild>
+                <Link to={to} onClick={closeMenus}><span className="resource-menu-item"><Icon className="resource-menu-icon" aria-hidden="true" /><span><strong>{title}</strong><small>{description}</small></span></span></Link>
+              </Button>
+            ) : (
+              <Button key={title} variant="nav" onClick={() => { closeMenus(); onResources(); }}>
+                <span className="resource-menu-item"><Icon className="resource-menu-icon" aria-hidden="true" /><span><strong>{title}</strong><small>{description}</small></span></span>
+              </Button>
+            )
           ))}
         </div>}
       </div>

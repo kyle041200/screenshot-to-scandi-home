@@ -28,3 +28,8 @@
 - [x] Remove the "Learn More About Bill Reed" button — user decided there is no such button.
 - [x] Redo the Meet Janet introduction as a biography-style layout with a photo column; user chose a labelled headshot placeholder there.
 - [x] Move the career-story section into a Read More dropdown under the biography intro.
+
+# Insights & Resources
+- [x] Add the five-item Insights & Resources dropdown to the top navigation.
+- [x] Build the Free Leadership Tools page with lead-capture form, database storage, and unlocked four-tool resource library.
+- [ ] Connect the four Free Leadership Tools buttons to their interactive workbook/assessment links — waiting for URLs from user.

@@ -29,4 +29,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/meet-janet").at(-1)?.routeId).toBe("/meet-janet");
   });
+
+  it("matches the Free Leadership Tools page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/free-leadership-tools").at(-1)?.routeId).toBe("/free-leadership-tools");
+  });
 });
