@@ -133,18 +133,25 @@ function MyApproach() {
         <p className="approach-summary">Not simply becoming a better version of who you were—but developing the capacity to become who your next chapter requires.</p>
       </div></section>
 
-      <section className="section approach-book" aria-labelledby="approach-book-title"><div className="page-width approach-editorial-layout">
+      <section className="section approach-book" aria-labelledby="approach-book-title"><div className="page-width">
         <h2 id="approach-book-title">What If Everything We Thought We Knew About Leadership Development Deserves Another Look?</h2>
-        <div><div className="prose">
-          <p>After decades working inside global organizations, I began questioning the conventional approaches I had spent much of my career practicing.</p>
+        <p className="prose approach-book-intro">After decades working inside global organizations, I began questioning the conventional approaches I had spent much of my career practicing.</p>
+        <div className="approach-book-questions">
           <p>Why do so many leadership initiatives produce valuable insights, yet struggle to create lasting change?</p>
           <p>Why do organizations continue relying on familiar practices even as the world around them changes?</p>
           <p>And what would become possible if we developed people and their systems together?</p>
+        </div>
+        <div className="approach-book-invitation">
+          <div className="prose">
           <p>Those questions helped shape my regenerative approach—and inspired my book, <em>Beyond Business As Usual</em>.</p>
           <p>In it, I challenge five persistent myths about leadership and development, including the belief that information creates transformation and that training alone produces meaningful development.</p>
           <p>The book is an invitation to rethink familiar assumptions and explore what it takes to build lasting capability.</p>
-          <p className="approach-emphasis">Because the future of leadership isn't about knowing more of the same. It's about developing the capacity to create something new.</p>
-        </div><Button variant="editorial" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">Explore the Book <ArrowUpRight /></a></Button></div>
+          </div>
+          <div className="approach-book-closing">
+            <p>Because the future of leadership isn't about knowing more of the same. It's about developing the capacity to create something new.</p>
+            <Button variant="editorial" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">Explore the Book <ArrowUpRight /></a></Button>
+          </div>
+        </div>
       </div></section>
 
       <section className="final-cta"><div className="page-width final-inner"><div><h2>Ready to Go Beyond Business as Usual?</h2><p>You don't need another formula for becoming a better leader.</p><p>You need the space, challenge, and developmental partnership to explore what's possible for yourself, your people, and the systems you influence.</p><p>Whether you're navigating a leadership transition, seeking to deepen your capabilities, or working to transform your organization, I'd welcome the opportunity to explore what comes next.</p><p className="approach-final-statement">Let's discover what you're capable of becoming—and creating.</p></div><div className="work-conversation"><Button variant="editorial" onClick={openContact}>Let's Talk <ArrowUpRight /></Button><p>A personal conversation with Janet Macaluso.</p></div></div></section>
