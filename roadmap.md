@@ -26,3 +26,4 @@
 - [x] Add the Bill Reed section with his portrait before the closing invitation on Meet Janet.
 - [ ] Replace the two candid photo placeholders on Meet Janet — waiting for authentic photographs from user.
 - [x] Remove the "Learn More About Bill Reed" button — user decided there is no such button.
+- [x] Redo the Meet Janet introduction as a biography-style layout with a photo column; user chose a labelled headshot placeholder there.

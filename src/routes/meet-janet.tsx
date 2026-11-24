@@ -62,6 +62,11 @@ function MeetJanet() {
           </div>
         </div>
         <div className="page-width meet-intro">
+          <figure className="meet-intro-photo meet-photo-placeholder" aria-label="Placeholder for headshot of Janet">
+            <Camera aria-hidden="true" strokeWidth={1.3} />
+            <figcaption><span>Photo placeholder</span>Headshot of Janet for the biography</figcaption>
+          </figure>
+          <div className="meet-intro-copy">
           <div className="meet-intro-lead">
             <p>I've spent much of my life exploring one question:</p>
             <p className="meet-question">What does it really take for people—and the organizations they lead—to grow and transform?</p>
@@ -73,6 +78,7 @@ function MeetJanet() {
             <p>That curiosity changed the direction of my work.</p>
             <p>Today, through Learning2LEAD, I help ambitious leaders, teams, and change-makers develop the capabilities to think differently, lead intentionally, and create meaningful change.</p>
             <p className="approach-emphasis">Because I believe our greatest potential isn't simply in becoming better at what we already do. It's in discovering what else we can become.</p>
+          </div>
           </div>
         </div>
       </section>
