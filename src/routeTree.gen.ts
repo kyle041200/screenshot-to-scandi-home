@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MeetJanetRouteImport } from './routes/meet-janet'
 import { Route as MyApproachRouteImport } from './routes/my-approach'
 import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeetJanetRoute = MeetJanetRouteImport.update({
+  id: '/meet-janet',
+  path: '/meet-janet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyApproachRoute = MyApproachRouteImport.update({
@@ -31,30 +37,34 @@ const WorkWithMeRoute = WorkWithMeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/my-approach' | '/work-with-me'
+  fullPaths: '/' | '/meet-janet' | '/my-approach' | '/work-with-me'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/my-approach' | '/work-with-me'
-  id: '__root__' | '/' | '/my-approach' | '/work-with-me'
+  to: '/' | '/meet-janet' | '/my-approach' | '/work-with-me'
+  id: '__root__' | '/' | '/meet-janet' | '/my-approach' | '/work-with-me'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MeetJanetRoute: typeof MeetJanetRoute
   MyApproachRoute: typeof MyApproachRoute
   WorkWithMeRoute: typeof WorkWithMeRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meet-janet': {
+      id: '/meet-janet'
+      path: '/meet-janet'
+      fullPath: '/meet-janet'
+      preLoaderRoute: typeof MeetJanetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-approach': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MeetJanetRoute: MeetJanetRoute,
   MyApproachRoute: MyApproachRoute,
   WorkWithMeRoute: WorkWithMeRoute,
 }

@@ -19,3 +19,8 @@
 - [x] Verify the page, book link, and deferred conversation controls on desktop and mobile.
 - [x] Add authentic photography to the capacity, systems, and book sections.
 - [x] Remove the capacity portrait, place the Self & Systems diagram in the systems section, move the rooftop photo to a band near the top, and drop the Self-AND-Systems legend row there.
+
+# Meet Janet
+- [x] Build the six-section Meet Janet page with the introduction, story, and philosophy as the emotional core, credentials and book as supporting sections, and two candid photo placeholders.
+- [x] Connect header, footer, and homepage Meet Janet links to the new page.
+- [ ] Replace the two candid photo placeholders on Meet Janet — waiting for authentic photographs from user.

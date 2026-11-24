@@ -361,4 +361,67 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .approach-book-cover { width: 150px; margin-bottom: 22px; }
   .my-approach-page .final-inner .approach-final-statement { font-size: 16px; }
 }
+.meet-hero .work-hero-content { padding-block: 85px; }
+.meet-hero h1 { max-width: 780px; }
+.meet-hero .work-subtitle { max-width: 680px; line-height: 1.7; margin-bottom: 0; }
+.meet-janet-page .section h2 { margin: 0 0 26px; }
+.meet-janet-page .prose strong { font-weight: 500; color: var(--foreground); }
+.meet-intro { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; padding-block: 75px; }
+.meet-intro-lead p:first-child { font-size: 15px; color: var(--muted-foreground); margin-bottom: 18px; }
+.meet-question { font-family: var(--font-display); font-size: 28px; line-height: 1.45; color: var(--primary); }
+.meet-story { background: var(--ivory); }
+.meet-philosophy { border-bottom: 1px solid var(--border); }
+.meet-sticky-col { position: sticky; top: 40px; align-self: start; }
+.meet-photo-placeholder { margin: 36px 0 0; aspect-ratio: 4 / 3; border: 1px dashed var(--border); background: var(--background); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; text-align: center; color: var(--muted-foreground); }
+.meet-photo-placeholder-light { background: var(--ivory); }
+.meet-photo-placeholder svg { width: 28px; height: 28px; color: var(--primary); opacity: .7; }
+.meet-photo-placeholder figcaption { font-size: 13px; line-height: 1.6; max-width: 280px; }
+.meet-photo-placeholder figcaption span { display: block; font-family: var(--font-display); font-size: 15px; font-weight: 500; color: var(--foreground); margin-bottom: 4px; }
+.meet-wonderings { margin-block: 28px; padding: 24px 0 24px 26px; border-left: 3px solid var(--brand-yellow); display: grid; gap: 16px; }
+.meet-wonderings p { font-family: var(--font-display); font-size: 18px; line-height: 1.65; font-style: italic; color: var(--foreground); margin: 0; }
+.meet-action { margin-top: 28px; }
+.meet-credentials { background: var(--ivory); padding-block: 85px; }
+.meet-credentials-header { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; margin-bottom: 52px; }
+.meet-credentials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px 100px; padding-block: 40px; border-block: 1px solid var(--border); }
+.meet-credentials h3 { font-size: 19px; line-height: 1.4; margin-bottom: 18px; }
+.meet-subhead { margin-top: 38px; }
+.meet-cred-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; font-size: 14px; line-height: 1.7; color: var(--muted-foreground); }
+.meet-cred-list strong { font-weight: 500; color: var(--foreground); }
+.meet-continuing { display: grid; grid-template-columns: .9fr 1.1fr; gap: 110px; padding-top: 40px; }
+.meet-book { padding-block: 85px; }
+.meet-book-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 70px; align-items: start; }
+.meet-book-cover { display: block; width: 220px; max-width: 100%; height: auto; }
+.meet-book-copy h2 { font-size: 38px; line-height: 1.25; max-width: 680px; }
+.meet-book-copy em { color: var(--primary); }
+.meet-book-copy .editorial-button { margin-top: 28px; }
+.meet-janet-page .final-inner > div:first-child { max-width: 700px; }
+.meet-janet-page .final-inner > div:first-child p { max-width: 660px; margin-top: 18px; }
+.meet-janet-page .final-inner .approach-final-statement { font-family: var(--font-display); font-size: 18px; opacity: 1; }
+.meet-signature { margin-top: 28px !important; padding-top: 20px; border-top: 1px solid color-mix(in oklab, var(--primary-foreground) 22%, transparent); font-size: 14px; line-height: 1.65; }
+.meet-signature span { display: block; opacity: .78; }
+@media (max-width: 1000px) {
+  .meet-intro, .meet-credentials-header, .meet-continuing { gap: 55px; }
+  .meet-question { font-size: 24px; }
+  .meet-credentials-grid { gap: 40px 55px; }
+  .meet-book-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 45px; }
+  .meet-book-cover { width: 180px; }
+  .meet-book-copy h2 { font-size: 33px; }
+}
+@media (max-width: 700px) {
+  .meet-hero .work-hero-content { padding-block: 45px; }
+  .meet-intro, .meet-credentials-header, .meet-credentials-grid, .meet-continuing, .meet-book-layout { grid-template-columns: 1fr; gap: 30px; }
+  .meet-intro { padding-block: 45px; }
+  .meet-question { font-size: 21px; }
+  .meet-sticky-col { position: static; }
+  .meet-photo-placeholder { margin-top: 24px; padding: 24px; }
+  .meet-wonderings { padding: 18px 0 18px 18px; }
+  .meet-wonderings p { font-size: 16px; }
+  .meet-credentials, .meet-book { padding-block: 60px; }
+  .meet-credentials-header { margin-bottom: 32px; }
+  .meet-credentials-grid { padding-block: 28px; }
+  .meet-continuing { padding-top: 28px; }
+  .meet-book-cover { width: 160px; }
+  .meet-book-copy h2 { font-size: 28px; }
+  .meet-janet-page .final-inner .approach-final-statement { font-size: 16px; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }

@@ -24,4 +24,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/my-approach").at(-1)?.routeId).toBe("/my-approach");
   });
+
+  it("matches the Meet Janet page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/meet-janet").at(-1)?.routeId).toBe("/meet-janet");
+  });
 });
