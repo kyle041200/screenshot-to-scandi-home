@@ -276,6 +276,7 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .prose .approach-emphasis { font-family: var(--font-display); font-size: 18px; line-height: 1.7; font-weight: 500; color: var(--foreground); }
 .approach-philosophy, .approach-possibilities { background: var(--ivory); }
 .approach-systems { border-bottom: 1px solid var(--border); }
+.approach-systems-photo { display: block; width: 100%; height: 440px; object-fit: cover; object-position: 76% 32%; margin-top: 34px; }
 .approach-methodology-intro { align-items: center; margin-bottom: 60px; }
 .my-approach-page .approach-methodology-intro h2 { margin-bottom: 0; }
 .approach-disciplines { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 40px; }
@@ -298,12 +299,14 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .approach-book-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-block: 46px; padding-block: 30px; border-block: 1px solid var(--border); }
 .approach-book-questions p { font-family: var(--font-display); font-size: 20px; line-height: 1.6; min-width: 0; }
 .approach-book-questions p:last-child { color: var(--primary); }
-.approach-book-invitation { display: grid; grid-template-columns: 1.1fr .9fr; gap: 90px; align-items: start; }
+.approach-book-invitation { display: grid; grid-template-columns: 1fr auto 1fr; gap: 60px; align-items: center; }
 .approach-book-invitation > div { min-width: 0; }
 .approach-book-invitation em { color: var(--primary); }
 .approach-book-closing { border-left: 3px solid var(--brand-yellow); padding-left: 30px; }
 .approach-book-closing p { font-family: var(--font-display); font-size: 25px; line-height: 1.55; }
 .approach-book .editorial-button { margin-top: 26px; }
+.approach-philosophy-portrait { display: block; width: 100%; height: 620px; object-fit: cover; object-position: center 18%; margin-top: 34px; }
+.approach-book-cover { display: block; width: 220px; max-width: 100%; height: auto; }
 .my-approach-page .final-inner > div:first-child { max-width: 700px; }
 .my-approach-page .final-inner > div:first-child p { max-width: 660px; margin-top: 18px; }
 .my-approach-page .final-inner .approach-final-statement { font-family: var(--font-display); font-size: 18px; opacity: 1; }
@@ -318,8 +321,11 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .my-approach-page .approach-book h2 { font-size: 40px; }
   .approach-book-questions { gap: 26px; }
   .approach-book-questions p { font-size: 18px; }
-  .approach-book-invitation { gap: 45px; }
+  .approach-book-invitation { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .approach-book-cover { grid-column: 1 / -1; order: -1; width: 190px; }
   .approach-book-closing p { font-size: 22px; }
+  .approach-philosophy-portrait { height: 480px; }
+  .approach-systems-photo { height: 380px; }
 }
 @media (max-width: 700px) {
   .approach-hero .work-hero-content { padding-block: 45px; }
@@ -344,8 +350,12 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .approach-book-questions p { font-size: 18px; padding-block: 22px; }
   .approach-book-questions p + p { border-top: 1px solid var(--border); }
   .approach-book-invitation { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .approach-book-cover { order: 0; width: 170px; }
   .approach-book-closing { padding-left: 22px; }
   .approach-book-closing p { font-size: 21px; }
+  .approach-philosophy-portrait { height: 420px; margin-top: 26px; }
+  .approach-systems-photo { height: 300px; margin-top: 26px; }
+  .approach-book-cover { width: 150px; margin-bottom: 22px; }
   .my-approach-page .final-inner .approach-final-statement { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }

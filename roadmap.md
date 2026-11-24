@@ -17,3 +17,4 @@
 - [x] Build all seven supplied sections without heading labels or decorative numbers.
 - [x] Connect header, footer, and homepage approach links to the new page.
 - [x] Verify the page, book link, and deferred conversation controls on desktop and mobile.
+- [x] Add authentic photography to the capacity, systems, and book sections.
