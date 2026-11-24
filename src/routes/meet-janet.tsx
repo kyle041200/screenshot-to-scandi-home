@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Camera } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Camera, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteHeader } from "@/components/site-header";
@@ -48,6 +48,7 @@ const recognition = [
 
 function MeetJanet() {
   const [dialog, setDialog] = useState<"contact" | "resources" | null>(null);
+  const [storyOpen, setStoryOpen] = useState(false);
   const openContact = () => setDialog("contact");
   const openResources = () => setDialog("resources");
   return <>
@@ -78,13 +79,16 @@ function MeetJanet() {
             <p>That curiosity changed the direction of my work.</p>
             <p>Today, through Learning2LEAD, I help ambitious leaders, teams, and change-makers develop the capabilities to think differently, lead intentionally, and create meaningful change.</p>
             <p className="approach-emphasis">Because I believe our greatest potential isn't simply in becoming better at what we already do. It's in discovering what else we can become.</p>
+            <Button variant="text" className={storyOpen ? "meet-read-more is-open" : "meet-read-more"} aria-expanded={storyOpen} aria-controls="meet-story-panel" onClick={() => setStoryOpen(open => !open)}>
+              {storyOpen ? "Read Less" : "Read More"} <ChevronDown aria-hidden="true" />
+            </Button>
           </div>
           </div>
         </div>
       </section>
 
-      <section className="section meet-story" aria-labelledby="story-title"><div className="page-width approach-editorial-layout">
-        <div className="meet-sticky-col">
+      <section className={storyOpen ? "meet-story-panel is-open" : "meet-story-panel"} id="meet-story-panel" aria-labelledby="story-title"><div className="meet-story-clip"><div className="page-width meet-story-inner">
+        <div className="meet-story-heading">
           <h2 id="story-title">After Decades Developing Leaders, I Started Asking Different Questions.</h2>
           <figure className="meet-photo-placeholder" aria-label="Placeholder for candid photograph of Janet">
             <Camera aria-hidden="true" strokeWidth={1.3} />
@@ -112,7 +116,7 @@ function MeetJanet() {
           <p>After leaving corporate life, I founded Learning2LEAD to bring this different approach to leaders who are ready to challenge conventional thinking and create something more meaningful.</p>
           <p className="approach-emphasis">I didn't leave behind everything I'd learned. I began learning—and unlearning—in a different way.</p>
         </div>
-      </div></section>
+      </div></div></section>
 
       <section className="section meet-philosophy" aria-labelledby="philosophy-title"><div className="page-width approach-editorial-layout">
         <div className="meet-sticky-col">

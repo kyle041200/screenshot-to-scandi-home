@@ -370,7 +370,16 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .meet-intro .meet-question { margin-bottom: 30px; }
 .meet-intro-lead p:first-child { font-size: 15px; color: var(--muted-foreground); margin-bottom: 18px; }
 .meet-question { font-family: var(--font-display); font-size: 28px; line-height: 1.45; color: var(--primary); }
-.meet-story { background: var(--ivory); }
+.meet-read-more { margin-top: 26px; gap: 10px; }
+.meet-read-more svg { width: 15px; height: 15px; transition: transform .35s ease; }
+.meet-read-more:hover svg { transform: none; }
+.meet-read-more.is-open svg { transform: rotate(180deg); }
+.meet-story-panel { display: grid; grid-template-rows: 0fr; background: var(--ivory); transition: grid-template-rows .5s ease; }
+.meet-story-panel.is-open { grid-template-rows: 1fr; }
+.meet-story-clip { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility 0s linear .5s; }
+.meet-story-panel.is-open .meet-story-clip { visibility: visible; transition-delay: 0s; }
+.meet-story-inner { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 80px; padding-block: 75px; align-items: start; }
+.meet-story-heading h2 { font-size: 45px; line-height: 1.2; margin: 0 0 26px; }
 .meet-philosophy { border-bottom: 1px solid var(--border); }
 .meet-sticky-col { position: sticky; top: 40px; align-self: start; }
 .meet-photo-placeholder { margin: 36px 0 0; aspect-ratio: 4 / 3; border: 1px dashed var(--border); background: var(--background); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 32px; text-align: center; color: var(--muted-foreground); }
@@ -410,6 +419,8 @@ button,a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 1000px) {
   .meet-intro, .meet-credentials-header, .meet-continuing { gap: 55px; }
   .meet-intro { grid-template-columns: 240px minmax(0, 1fr); }
+  .meet-story-inner { grid-template-columns: 240px minmax(0, 1fr); gap: 55px; }
+  .meet-story-heading h2 { font-size: 36px; }
   .meet-question { font-size: 24px; }
   .meet-credentials-grid { gap: 40px 55px; }
   .meet-book-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 45px; }
@@ -422,6 +433,8 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .meet-intro, .meet-credentials-header, .meet-credentials-grid, .meet-continuing, .meet-book-layout { grid-template-columns: 1fr; gap: 30px; }
   .meet-intro { padding-block: 45px; }
   .meet-intro-photo { position: static; max-width: 280px; }
+  .meet-story-inner { grid-template-columns: 1fr; gap: 30px; padding-block: 45px; }
+  .meet-story-heading h2 { font-size: 29px; }
   .meet-question { font-size: 21px; }
   .meet-sticky-col { position: static; }
   .meet-photo-placeholder { margin-top: 24px; padding: 24px; }
