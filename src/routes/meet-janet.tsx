@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import billReed from "@/assets/bill-reed.webp.asset.json";
 import bookCover from "@/assets/book-cover.png.asset.json";
 import janet from "@/assets/janet.asset.json";
 
@@ -46,7 +47,7 @@ const recognition = [
 ];
 
 function MeetJanet() {
-  const [dialog, setDialog] = useState<"contact" | "resources" | null>(null);
+  const [dialog, setDialog] = useState<"contact" | "resources" | "bill" | null>(null);
   const openContact = () => setDialog("contact");
   const openResources = () => setDialog("resources");
   return <>
@@ -178,6 +179,24 @@ function MeetJanet() {
         </div>
       </div></section>
 
+      <section className="section meet-bill" aria-labelledby="bill-title"><div className="page-width">
+        <h2 id="bill-title">Inspired by Leaders Who Challenge Business as Usual.</h2>
+        <div className="meet-bill-layout">
+          <img className="meet-bill-photo" src={billReed.url} alt="Bill Reed, pioneer in regenerative development and living-systems thinking" loading="lazy" />
+          <div className="meet-bill-copy">
+            <h3>Meet Bill Reed</h3>
+            <p className="meet-bill-role">A pioneer in regenerative development and living-systems thinking.</p>
+            <div className="prose">
+              <p>Bill Reed is an internationally recognized leader in regenerative development, integrative systems design, and sustainability.</p>
+              <p>As a principal of Regenesis Group and The Place Fund, Bill has helped advance approaches that connect human activity with the health and evolution of living systems.</p>
+              <p>He is also a founding board member of the U.S. Green Building Council and helped develop the LEED Green Building Rating System.</p>
+              <p>His work reflects an important principle at the heart of Learning2LEAD: meaningful transformation begins when we look beyond isolated problems and understand the larger systems we're part of.</p>
+            </div>
+            <Button variant="text" onClick={() => setDialog("bill")}>Learn More About Bill Reed <ArrowRight /></Button>
+          </div>
+        </div>
+      </div></section>
+
       <section className="final-cta"><div className="page-width final-inner">
         <div>
           <h2>Let's Explore What's Possible.</h2>
@@ -191,6 +210,6 @@ function MeetJanet() {
       </div></section>
     </main>
     <SiteFooter onContact={openContact} onResources={openResources} />
-    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="booking-dialog"><DialogTitle>{dialog === "resources" ? "Insights & Resources" : "Let's start a conversation."}</DialogTitle><DialogDescription>{dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription></DialogContent></Dialog>
+    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="booking-dialog"><DialogTitle>{dialog === "resources" ? "Insights & Resources" : dialog === "bill" ? "Bill Reed" : "Let's start a conversation."}</DialogTitle><DialogDescription>{dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : dialog === "bill" ? "A link to learn more about Bill Reed and his work in regenerative development will be added here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription></DialogContent></Dialog>
   </>;
 }
