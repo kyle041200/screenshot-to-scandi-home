@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import bookCover from "@/assets/book-cover.png.asset.json";
 import janet from "@/assets/janet.asset.json";
 import janetCity from "@/assets/janet-city.jpg.asset.json";
-import janetPortrait from "@/assets/janet-portrait.jpg.asset.json";
+import selfSystemsModel from "@/assets/self-and-systems-model.png.asset.json";
 
 export const Route = createFileRoute("/my-approach")({
   head: () => ({ meta: [
@@ -87,10 +87,13 @@ function MyApproach() {
             <p className="approach-emphasis">Changing how you think, how you lead, and what's possible.</p>
           </div>
         </div>
+        <div className="approach-city-band">
+          <img src={janetCity.url} alt="Janet Macaluso overlooking a city from a rooftop terrace" />
+        </div>
       </section>
 
       <section className="section approach-philosophy" aria-labelledby="capacity-title"><div className="page-width approach-editorial-layout">
-        <div><h2 id="capacity-title">Build Capacity.<br /><span className="text-primary">Not Dependency.</span></h2><p className="approach-deck">The goal isn't to give you better answers. It's to develop your ability to discover them.</p><img className="approach-philosophy-portrait" src={janetPortrait.url} alt="Janet Macaluso outdoors" /></div>
+        <div><h2 id="capacity-title">Build Capacity.<br /><span className="text-primary">Not Dependency.</span></h2><p className="approach-deck">The goal isn't to give you better answers. It's to develop your ability to discover them.</p></div>
         <div className="prose">
           <p>Traditional coaching and consulting often position the expert as the source of solutions.</p>
           <p>But even the best advice has limitations. What worked in one organization, at one moment, may not work in another.</p>
@@ -106,7 +109,7 @@ function MyApproach() {
       <section className="section approach-systems" aria-labelledby="systems-title"><div className="page-width approach-editorial-layout">
         <div><h2 id="systems-title">Develop Yourself.<br />Transform Your Systems.</h2><p className="approach-deck">Because leadership never happens in isolation.</p>
           <div className="capacity-visual" aria-label="Self and systems"><div className="capacity-symbol" aria-hidden="true"><i /><i /><i /><i /></div><span>Self</span><span className="connector" /><span>AND</span><span className="connector" /><span>Systems</span></div>
-          <img className="approach-systems-photo" src={janetCity.url} alt="Janet Macaluso overlooking a city from a rooftop terrace" />
+          <img className="approach-systems-diagram" src={selfSystemsModel.url} alt="DevelopmentALL model: the leader at the center, connected to organization, team, customers, systems, stakeholders, and community" />
         </div>
         <div className="prose">
           <p>Every leader operates within a larger system—an organization, a team, a community, or an ecosystem of relationships.</p>
