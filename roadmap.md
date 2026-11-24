@@ -18,4 +18,4 @@
 - [x] Connect header, footer, and homepage approach links to the new page.
 - [x] Verify the page, book link, and deferred conversation controls on desktop and mobile.
 - [x] Add authentic photography to the capacity, systems, and book sections.
-- [x] Remove the capacity portrait, place the Self & Systems diagram in the systems section, and move the rooftop photo to a band near the top.
+- [x] Remove the capacity portrait, place the Self & Systems diagram in the systems section, move the rooftop photo to a band near the top, and drop the Self-AND-Systems legend row there.
