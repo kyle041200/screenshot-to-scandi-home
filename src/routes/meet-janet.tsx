@@ -47,7 +47,7 @@ const recognition = [
 ];
 
 function MeetJanet() {
-  const [dialog, setDialog] = useState<"contact" | "resources" | "bill" | null>(null);
+  const [dialog, setDialog] = useState<"contact" | "resources" | null>(null);
   const openContact = () => setDialog("contact");
   const openResources = () => setDialog("resources");
   return <>
@@ -192,7 +192,6 @@ function MeetJanet() {
               <p>He is also a founding board member of the U.S. Green Building Council and helped develop the LEED Green Building Rating System.</p>
               <p>His work reflects an important principle at the heart of Learning2LEAD: meaningful transformation begins when we look beyond isolated problems and understand the larger systems we're part of.</p>
             </div>
-            <Button variant="text" onClick={() => setDialog("bill")}>Learn More About Bill Reed <ArrowRight /></Button>
           </div>
         </div>
       </div></section>
@@ -210,6 +209,6 @@ function MeetJanet() {
       </div></section>
     </main>
     <SiteFooter onContact={openContact} onResources={openResources} />
-    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="booking-dialog"><DialogTitle>{dialog === "resources" ? "Insights & Resources" : dialog === "bill" ? "Bill Reed" : "Let's start a conversation."}</DialogTitle><DialogDescription>{dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : dialog === "bill" ? "A link to learn more about Bill Reed and his work in regenerative development will be added here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription></DialogContent></Dialog>
+    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="booking-dialog"><DialogTitle>{dialog === "resources" ? "Insights & Resources" : "Let's start a conversation."}</DialogTitle><DialogDescription>{dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription></DialogContent></Dialog>
   </>;
 }

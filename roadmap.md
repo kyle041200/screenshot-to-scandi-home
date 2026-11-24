@@ -25,4 +25,4 @@
 - [x] Connect header, footer, and homepage Meet Janet links to the new page.
 - [x] Add the Bill Reed section with his portrait before the closing invitation on Meet Janet.
 - [ ] Replace the two candid photo placeholders on Meet Janet — waiting for authentic photographs from user.
-- [ ] Connect "Learn More About Bill Reed" button to a destination URL — waiting for URL from user.
+- [x] Remove the "Learn More About Bill Reed" button — user decided there is no such button.
