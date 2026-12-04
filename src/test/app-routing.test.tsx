@@ -34,4 +34,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/free-leadership-tools").at(-1)?.routeId).toBe("/free-leadership-tools");
   });
+
+  it("matches The Book page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/the-book").at(-1)?.routeId).toBe("/the-book");
+  });
 });

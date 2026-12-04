@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, GitBranch, Leaf, MessageCircle, Network, Waypoints } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -157,7 +157,7 @@ function MyApproach() {
 
           <div className="approach-book-closing">
             <p>Because the future of leadership isn't about knowing more of the same. It's about developing the capacity to create something new.</p>
-            <Button variant="editorial" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">Explore the Book <ArrowUpRight /></a></Button>
+            <Button variant="editorial" asChild><Link to="/the-book">Explore the Book <ArrowUpRight /></Link></Button>
           </div>
         </div>
       </div></section>

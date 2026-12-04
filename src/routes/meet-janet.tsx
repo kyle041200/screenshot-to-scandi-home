@@ -185,7 +185,7 @@ function MeetJanet() {
             <p className="approach-emphasis">It's an invitation to question the playbook itself.</p>
             <p>For leaders ready to challenge business as usual, I hope it opens the door to new possibilities.</p>
           </div>
-          <Button variant="editorial" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">Explore the Book <ArrowUpRight /></a></Button>
+          <Button variant="editorial" asChild><Link to="/the-book">Explore the Book <ArrowUpRight /></Link></Button>
         </div>
       </div></section>
 

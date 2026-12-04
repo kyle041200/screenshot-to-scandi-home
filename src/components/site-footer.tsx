@@ -10,7 +10,7 @@ export function SiteFooter({ onContact, onResources }: { onContact: () => void; 
       <Button variant="nav" asChild><Link to="/my-approach">My Approach</Link></Button>
       <Button variant="nav" asChild><Link to="/meet-janet">Meet Janet</Link></Button>
       <Button variant="nav" onClick={onResources}>Insights &amp; Resources</Button>
-      <Button variant="nav" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">The Book</a></Button>
+      <Button variant="nav" asChild><Link to="/the-book">The Book</Link></Button>
       <Button variant="nav" onClick={onContact}>Contact <ArrowUpRight /></Button>
     </nav></div>
     <div className="footer-bottom"><span>© 2026 Learning2LEAD. All rights reserved.</span><span>Leadership Beyond Business as Usual.</span></div>

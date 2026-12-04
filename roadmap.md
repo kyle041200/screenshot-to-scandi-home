@@ -29,6 +29,11 @@
 - [x] Redo the Meet Janet introduction as a biography-style layout with a photo column; user chose a labelled headshot placeholder there.
 - [x] Move the career-story section into a Read More dropdown under the biography intro.
 
+# The Book
+- [x] Build the complete Beyond Business As Usual page with the original copy, authentic imagery, purchase links, and FAQs.
+- [x] Connect all existing Book navigation and Explore the Book buttons to the new page.
+- [x] Verify the page and FAQ interactions on desktop and mobile.
+
 # Insights & Resources
 - [x] Add the five-item Insights & Resources dropdown to the top navigation.
 - [x] Build the Free Leadership Tools page with lead-capture form, database storage, and unlocked four-tool resource library.

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FreeLeadershipToolsRouteImport } from './routes/free-leadership-tools'
 import { Route as MeetJanetRouteImport } from './routes/meet-janet'
 import { Route as MyApproachRouteImport } from './routes/my-approach'
+import { Route as TheBookRouteImport } from './routes/the-book'
 import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const MyApproachRoute = MyApproachRouteImport.update({
   path: '/my-approach',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TheBookRoute = TheBookRouteImport.update({
+  id: '/the-book',
+  path: '/the-book',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkWithMeRoute = WorkWithMeRouteImport.update({
   id: '/work-with-me',
   path: '/work-with-me',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/free-leadership-tools': typeof FreeLeadershipToolsRoute
   '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
+  '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/free-leadership-tools': typeof FreeLeadershipToolsRoute
   '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
+  '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRoutesById {
@@ -61,6 +69,7 @@ export interface FileRoutesById {
   '/free-leadership-tools': typeof FreeLeadershipToolsRoute
   '/meet-janet': typeof MeetJanetRoute
   '/my-approach': typeof MyApproachRoute
+  '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
 }
 export interface FileRouteTypes {
@@ -70,6 +79,7 @@ export interface FileRouteTypes {
     | '/free-leadership-tools'
     | '/meet-janet'
     | '/my-approach'
+    | '/the-book'
     | '/work-with-me'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -77,6 +87,7 @@ export interface FileRouteTypes {
     | '/free-leadership-tools'
     | '/meet-janet'
     | '/my-approach'
+    | '/the-book'
     | '/work-with-me'
   id:
     | '__root__'
@@ -84,6 +95,7 @@ export interface FileRouteTypes {
     | '/free-leadership-tools'
     | '/meet-janet'
     | '/my-approach'
+    | '/the-book'
     | '/work-with-me'
   fileRoutesById: FileRoutesById
 }
@@ -92,6 +104,7 @@ export interface RootRouteChildren {
   FreeLeadershipToolsRoute: typeof FreeLeadershipToolsRoute
   MeetJanetRoute: typeof MeetJanetRoute
   MyApproachRoute: typeof MyApproachRoute
+  TheBookRoute: typeof TheBookRoute
   WorkWithMeRoute: typeof WorkWithMeRoute
 }
 
@@ -125,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MyApproachRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/the-book': {
+      id: '/the-book'
+      path: '/the-book'
+      fullPath: '/the-book'
+      preLoaderRoute: typeof TheBookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work-with-me': {
       id: '/work-with-me'
       path: '/work-with-me'
@@ -140,6 +160,7 @@ const rootRouteChildren: RootRouteChildren = {
   FreeLeadershipToolsRoute: FreeLeadershipToolsRoute,
   MeetJanetRoute: MeetJanetRoute,
   MyApproachRoute: MyApproachRoute,
+  TheBookRoute: TheBookRoute,
   WorkWithMeRoute: WorkWithMeRoute,
 }
 export const routeTree = rootRouteImport

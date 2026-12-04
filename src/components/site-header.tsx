@@ -52,7 +52,7 @@ export function SiteHeader({ onContact, onResources }: { onContact: () => void; 
           ))}
         </div>}
       </div>
-      <Button variant="nav" asChild><a href="https://learning2lead.com/beyondbusinessasusual" target="_blank" rel="noreferrer">The Book</a></Button>
+      <Button variant="nav" asChild><Link to="/the-book" onClick={closeMenus}>The Book</Link></Button>
       <Button variant="editorial" onClick={() => { closeMenus(); onContact(); }}>Let's Talk <ArrowUpRight /></Button>
     </nav>
   </div></header>;
