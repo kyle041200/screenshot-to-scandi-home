@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { submitFreeToolsAccess } from "@/lib/free-tools.functions";
+import janetNote from "@/assets/janet-greeting.png.asset.json";
 
 const UNLOCK_KEY = "l2l_free_tools_unlocked";
 
@@ -87,6 +88,15 @@ function FreeLeadershipTools() {
   return <>
     <SiteHeader onContact={openContact} onResources={openResources} />
     <main className="tools-page">
+      <section className="tools-note" aria-label="A note from Janet"><div className="page-width tools-note-inner">
+        <img className="tools-note-photo" src={janetNote.url} alt="Janet Macaluso" width={600} height={953} />
+        <div className="tools-note-copy">
+          <p>These tools are here to help you start.</p>
+          <p>Use whichever one feels most alive for you right now.</p>
+          <p className="tools-note-sign">— Janet</p>
+        </div>
+      </div></section>
+
       <section className="tools-hero" aria-labelledby="tools-title"><div className="page-width tools-hero-grid">
         <div className="tools-hero-copy">
           <h1 id="tools-title">Free Tools to Rethink How You Lead.</h1>

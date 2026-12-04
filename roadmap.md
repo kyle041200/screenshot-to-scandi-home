@@ -32,4 +32,5 @@
 # Insights & Resources
 - [x] Add the five-item Insights & Resources dropdown to the top navigation.
 - [x] Build the Free Leadership Tools page with lead-capture form, database storage, and unlocked four-tool resource library.
+- [x] Add Janet's personal note with her photo to the top of the Free Leadership Tools page.
 - [ ] Connect the four Free Leadership Tools buttons to their interactive workbook/assessment links — waiting for URLs from user.
