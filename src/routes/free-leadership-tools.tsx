@@ -7,7 +7,8 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { submitFreeToolsAccess } from "@/lib/free-tools.functions";
-import janetNote from "@/assets/janet-greeting.png.asset.json";
+import janetNote from "@/assets/janet-note.png.asset.json";
+import bundleBoard from "@/assets/resource-bundle-board.png.asset.json";
 
 const UNLOCK_KEY = "l2l_free_tools_unlocked";
 
@@ -88,16 +89,7 @@ function FreeLeadershipTools() {
   return <>
     <SiteHeader onContact={openContact} onResources={openResources} />
     <main className="tools-page">
-      <section className="tools-note" aria-label="A note from Janet"><div className="page-width tools-note-inner">
-        <img className="tools-note-photo" src={janetNote.url} alt="Janet Macaluso" width={600} height={953} />
-        <div className="tools-note-copy">
-          <p>These tools are here to help you start.</p>
-          <p>Use whichever one feels most alive for you right now.</p>
-          <p className="tools-note-sign">— Janet</p>
-        </div>
-      </div></section>
-
-      <section className="tools-hero" aria-labelledby="tools-title"><div className="page-width tools-hero-grid">
+      <section className="tools-hero" aria-labelledby="tools-title"><div className="page-width">
         <div className="tools-hero-copy">
           <h1 id="tools-title">Free Tools to Rethink How You Lead.</h1>
           <p className="tools-subtitle">For Rebel Change Leaders. <span>Beyond Business as Usual.</span></p>
@@ -108,35 +100,40 @@ function FreeLeadershipTools() {
           <p className="tools-mantra">Build capacity, not dependency.</p>
         </div>
 
-        {!unlocked ? (
-          <div className="tools-form-card" aria-labelledby="tools-form-title">
-            <h2 id="tools-form-title">Get Instant Access to Your Free Leadership Tools</h2>
-            <p className="tools-form-lead">Enter your details below to access the resource library.</p>
-            <form onSubmit={handleSubmit} noValidate className="tools-form">
-              <div className="tools-field">
-                <label htmlFor="tools-first-name">First Name</label>
-                <input id="tools-first-name" name="firstName" type="text" autoComplete="given-name" placeholder="Your first name" value={firstName} onChange={e => setFirstName(e.target.value)} maxLength={100} required />
+        <div className={unlocked ? "tools-hero-grid is-unlocked" : "tools-hero-grid"}>
+          <img className="tools-bundle" src={bundleBoard.url} alt="A gift board tied with an olive ribbon holding four cards: The TIP Self-Assessment, The Enemies of Learning, The Beyond Business As Usual Diagnostic, and The Four Elements of Trust" width={1428} height={1058} />
+          <div className="tools-form-side">
+            {!unlocked ? (
+              <div className="tools-form-card" aria-labelledby="tools-form-title">
+                <h2 id="tools-form-title">Get Instant Access to Your Free Leadership Tools</h2>
+                <p className="tools-form-lead">Enter your details below to access the resource library.</p>
+                <form onSubmit={handleSubmit} noValidate className="tools-form">
+                  <div className="tools-field">
+                    <label htmlFor="tools-first-name">First Name</label>
+                    <input id="tools-first-name" name="firstName" type="text" autoComplete="given-name" placeholder="Your first name" value={firstName} onChange={e => setFirstName(e.target.value)} maxLength={100} required />
+                  </div>
+                  <div className="tools-field">
+                    <label htmlFor="tools-email">Email Address</label>
+                    <input id="tools-email" name="email" type="email" autoComplete="email" placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} maxLength={255} required />
+                  </div>
+                  {error && <p className="tools-form-error" role="alert">{error}</p>}
+                  <Button variant="editorial" type="submit" disabled={submitting} className="tools-submit">
+                    {submitting ? "Unlocking..." : "Unlock My Free Tools"} <ArrowRight />
+                  </Button>
+                  <p className="tools-form-note">Free access. No payment required.</p>
+                </form>
               </div>
-              <div className="tools-field">
-                <label htmlFor="tools-email">Email Address</label>
-                <input id="tools-email" name="email" type="email" autoComplete="email" placeholder="Your email address" value={email} onChange={e => setEmail(e.target.value)} maxLength={255} required />
+            ) : (
+              <div className="tools-unlocked-banner" role="status">
+                <CheckCircle2 aria-hidden="true" />
+                <div>
+                  <h2>Your Free Leadership Tools Are Unlocked</h2>
+                  <p>Explore the self-assessments and reflection instruments below at your own pace.</p>
+                </div>
               </div>
-              {error && <p className="tools-form-error" role="alert">{error}</p>}
-              <Button variant="editorial" type="submit" disabled={submitting} className="tools-submit">
-                {submitting ? "Unlocking..." : "Unlock My Free Tools"} <ArrowRight />
-              </Button>
-              <p className="tools-form-note">Free access. No payment required.</p>
-            </form>
+            )}
           </div>
-        ) : (
-          <div className="tools-unlocked-banner" role="status">
-            <CheckCircle2 aria-hidden="true" />
-            <div>
-              <h2>Your Free Leadership Tools Are Unlocked</h2>
-              <p>Explore the self-assessments and reflection instruments below at your own pace.</p>
-            </div>
-          </div>
-        )}
+        </div>
       </div></section>
 
       {!unlocked ? (
@@ -195,6 +192,15 @@ function FreeLeadershipTools() {
           <p className="tools-attribution">Created by Janet Macaluso, Founder of Learning2LEAD and author of <em>Beyond Business As Usual</em>.</p>
         </div></section>
       )}
+
+      <section className="tools-note" aria-label="A note from Janet"><div className="page-width tools-note-inner">
+        <img className="tools-note-photo" src={janetNote.url} alt="Janet Macaluso" width={600} height={953} />
+        <div className="tools-note-copy">
+          <p>These tools are here to help you start.</p>
+          <p>Use whichever one feels most alive for you right now.</p>
+          <p className="tools-note-sign">— Janet</p>
+        </div>
+      </div></section>
     </main>
     <SiteFooter onContact={openContact} onResources={openResources} />
     <Dialog open={dialog !== null || activeTool !== null} onOpenChange={open => { if (!open) { setDialog(null); setActiveTool(null); } }}><DialogContent className="booking-dialog">
