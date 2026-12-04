@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, Check, ChevronDown, Package } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Check, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { goToSection, SiteHeader } from "@/components/site-header";
@@ -138,7 +138,6 @@ const faqs = [
 
 function TheBook() {
   const [dialog, setDialog] = useState<"contact" | "resources" | null>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const openContact = () => setDialog("contact");
   const openResources = () => setDialog("resources");
 
@@ -241,13 +240,17 @@ function TheBook() {
 
       <section className="section book-faq" aria-labelledby="faq-title"><div className="page-width book-faq-layout">
         <h2 id="faq-title">Questions you might be holding.</h2>
-        <div className="book-faq-list">{faqs.map((faq, index) => {
-          const open = openFaq === index;
-          return <article className={open ? "book-faq-item is-open" : "book-faq-item"} key={faq.question}>
-            <h3><button id={`book-faq-button-${index}`} type="button" aria-expanded={open} aria-controls={`book-faq-answer-${index}`} onClick={() => setOpenFaq(open ? null : index)}><span>{faq.question}</span><ChevronDown aria-hidden="true" /></button></h3>
-            <div className="book-faq-answer" id={`book-faq-answer-${index}`} role="region" aria-labelledby={`book-faq-button-${index}`} aria-hidden={!open}><div><p>{faq.answer}</p></div></div>
-          </article>;
-        })}</div>
+        <div className="book-faq-list">{faqs.map(faq => (
+          <details className="book-faq-item" key={faq.question}>
+            <summary className="book-faq-question">
+              <span>{faq.question}</span>
+              <svg className="book-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div className="book-faq-answer"><p>{faq.answer}</p></div>
+          </details>
+        ))}</div>
       </div></section>
 
       <section className="book-final" aria-labelledby="book-final-title"><div className="page-width">
