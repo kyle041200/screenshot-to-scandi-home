@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, BookOpen, ChevronDown, Download, Mail, Menu, Users, Video, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, ChevronDown, Download, Library, Mail, Menu, Users, Video, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const resourceItems = [
   { title: "Articles & Insights", description: "Fresh perspectives on leadership, change, and regenerative thinking.", icon: BookOpen },
   { title: "Free Leadership Tools", description: "Self-assessments, reflection exercises, and practical resources.", icon: Download, to: "/free-leadership-tools" as const },
+  { title: "Resource Library", description: "Request access to individual assessments and reflection tools.", icon: Library, to: "/resource-library" as const },
   { title: "Videos & Learning", description: "Short lessons and conversations exploring leadership beyond business as usual.", icon: Video },
   { title: "Client Experiences", description: "Real stories of leadership development and organizational transformation.", icon: Users },
   { title: "Janet's Newsletter", description: "New ideas and reflections delivered through Substack.", icon: Mail },

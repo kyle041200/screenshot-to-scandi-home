@@ -39,4 +39,7 @@
 - [x] Build the Free Leadership Tools page with lead-capture form, database storage, and unlocked four-tool resource library.
 - [x] Add Janet's personal note with her photo to the top of the Free Leadership Tools page.
 - [x] Place the free resource bundle board beside the Get Instant Access form and move Janet's note below the What's Inside section.
-- [ ] Connect the four Free Leadership Tools buttons to their interactive workbook/assessment links — waiting for URLs from user.
+- [x] Build the four-resource library with the supplied graphics and an individual first-name/email request form for each tool.
+- [x] Store each request with its resource type and verify all four forms end to end; automated test rows were removed afterward.
+- [x] Connect the resource menu and four Free Leadership Tools buttons to the matching sections.
+- [ ] Add owner email notifications for resource requests — waiting for a paid email plan and verified sending domain.

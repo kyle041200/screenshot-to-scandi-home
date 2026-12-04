@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -14,11 +14,13 @@ const UNLOCK_KEY = "l2l_free_tools_unlocked";
 
 const leadingSelfTools = [
   {
+    id: "tip-self-assessment",
     title: "The TIP Self-Assessment",
     description: "A reflective check-in across the six dimensions of life where transitions tend to gather — a way to see what's quietly shifting in your Purpose, your work, and your way of being right now.",
     cta: "Begin the Reflection",
   },
   {
+    id: "enemies-of-learning",
     title: "The Enemies of Learning",
     description: "An honest look at the patterns that quietly close us down to learning — and the five worth staying with.",
     cta: "See the Patterns",
@@ -27,11 +29,13 @@ const leadingSelfTools = [
 
 const leadingSystemsTools = [
   {
+    id: "beyond-business-diagnostic",
     title: "The Beyond Business As Usual Diagnostic",
     description: "An honest look at where your team is actually operating — and where the patterns of \"business as usual\" might still be running the show.",
     cta: "Take the Diagnostic",
   },
   {
+    id: "four-elements-of-trust",
     title: "The Four Elements of Trust",
     description: "A practical way to see where trust is strong in an important relationship — and where the quiet work belongs.",
     cta: "Open the Workbook",
@@ -52,7 +56,6 @@ export const Route = createFileRoute("/free-leadership-tools")({
 
 function FreeLeadershipTools() {
   const [dialog, setDialog] = useState<"contact" | "resources" | null>(null);
-  const [activeTool, setActiveTool] = useState<string | null>(null);
   const [unlocked, setUnlocked] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
@@ -170,7 +173,7 @@ function FreeLeadershipTools() {
                     <article key={tool.title} className="tools-card">
                       <h4>{tool.title}</h4>
                       <p>{tool.description}</p>
-                      <Button variant="editorial" onClick={() => setActiveTool(tool.title)}>{tool.cta} <ArrowUpRight /></Button>
+                      <Button variant="editorial" asChild><Link to="/resource-library" hash={tool.id}>{tool.cta} <ArrowUpRight /></Link></Button>
                     </article>
                   ))}
                 </div>
@@ -182,7 +185,7 @@ function FreeLeadershipTools() {
                     <article key={tool.title} className="tools-card">
                       <h4>{tool.title}</h4>
                       <p>{tool.description}</p>
-                      <Button variant="editorial" onClick={() => setActiveTool(tool.title)}>{tool.cta} <ArrowUpRight /></Button>
+                      <Button variant="editorial" asChild><Link to="/resource-library" hash={tool.id}>{tool.cta} <ArrowUpRight /></Link></Button>
                     </article>
                   ))}
                 </div>
@@ -203,9 +206,9 @@ function FreeLeadershipTools() {
       </div></section>
     </main>
     <SiteFooter onContact={openContact} onResources={openResources} />
-    <Dialog open={dialog !== null || activeTool !== null} onOpenChange={open => { if (!open) { setDialog(null); setActiveTool(null); } }}><DialogContent className="booking-dialog">
-      <DialogTitle>{activeTool ?? (dialog === "resources" ? "Insights & Resources" : "Let's start a conversation.")}</DialogTitle>
-      <DialogDescription>{activeTool ? `${activeTool} will open here as soon as its interactive workbook link is connected.` : dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription>
+    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent className="booking-dialog">
+      <DialogTitle>{dialog === "resources" ? "Insights & Resources" : "Let's start a conversation."}</DialogTitle>
+      <DialogDescription>{dialog === "resources" ? "New perspectives on leadership, complexity, and change. Janet’s insights and resources will be available here soon." : "Janet’s booking calendar will be available here soon."}</DialogDescription>
     </DialogContent></Dialog>
   </>;
 }

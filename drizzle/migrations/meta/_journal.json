@@ -8,6 +8,13 @@
       "when": 1795542900892,
       "tag": "0000_create_free_tools_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796415732263,
+      "tag": "0001_track_requested_free_tool",
+      "breakpoints": true
     }
   ]
 }

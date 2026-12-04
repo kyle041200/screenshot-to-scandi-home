@@ -39,4 +39,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/the-book").at(-1)?.routeId).toBe("/the-book");
   });
+
+  it("matches the Resource Library page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/resource-library").at(-1)?.routeId).toBe("/resource-library");
+  });
 });

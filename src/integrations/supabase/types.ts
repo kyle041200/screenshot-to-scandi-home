@@ -20,18 +20,22 @@ export type Database = {
           email: string
           first_name: string
           id: string
+          resource_key: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
           first_name: string
           id?: string
+          resource_key?: string
         }
         Update: {
           created_at?: string
           email?: string
           first_name?: string
           id?: string
+          resource_key?: string
         }
         Relationships: []
       }
