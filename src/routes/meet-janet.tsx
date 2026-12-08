@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Camera } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, BadgeCheck, Briefcase, Building2, Camera, Globe2, GraduationCap, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteHeader } from "@/components/site-header";
@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import billReed from "@/assets/bill-reed.webp.asset.json";
 import bookCover from "@/assets/book-cover.png.asset.json";
 import janet from "@/assets/janet.asset.json";
+import janetCity from "@/assets/janet-city.jpg.asset.json";
 import janetPortrait from "@/assets/janet-portrait.jpg.asset.json";
 
 export const Route = createFileRoute("/meet-janet")({
@@ -169,24 +170,38 @@ function MeetJanet() {
             <p>My work has included senior executives, leadership teams, HR and organizational development professionals, entrepreneurs, and other change-makers.</p>
           </div>
         </div>
-        <div className="meet-credentials-grid">
-          <div>
-            <h3>Education</h3>
-            <ul className="meet-cred-list">{education.map(item => <li key={item.school}><strong>{item.school}</strong> — {item.detail}</li>)}</ul>
-            <h3 className="meet-subhead">Recognition &amp; Experience</h3>
-            <ul className="meet-cred-list">{recognition.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
-          <div>
-            <h3>Professional Coaching &amp; Development Credentials</h3>
-            <ul className="meet-cred-list">{credentials.map(item => <li key={item}>{item}</li>)}</ul>
-          </div>
+        <ul className="meet-stats" aria-label="Highlights">
+          <li><Briefcase aria-hidden="true" strokeWidth={1.4} /><strong>27 years</strong><span>of corporate experience across leadership, learning, talent, and organization development</span></li>
+          <li><BadgeCheck aria-hidden="true" strokeWidth={1.4} /><strong>9 certifications</strong><span>in professional coaching and development</span></li>
+          <li><Award aria-hidden="true" strokeWidth={1.4} /><strong>Top 500</strong><span>BRAINZ Magazine's Global Influential Leaders in 2021 and 2022</span></li>
+        </ul>
+        <div className="meet-cred-block">
+          <h3>Education</h3>
+          <ul className="meet-edu-grid">{education.map(item => <li key={item.school}><GraduationCap aria-hidden="true" strokeWidth={1.4} /><strong>{item.school}</strong><span>{item.detail}</span></li>)}</ul>
+        </div>
+        <div className="meet-cred-block">
+          <h3>Professional Coaching &amp; Development Credentials</h3>
+          <ul className="meet-cert-grid">{credentials.map(item => <li key={item}><BadgeCheck aria-hidden="true" strokeWidth={1.5} /><span>{item}</span></li>)}</ul>
+        </div>
+        <div className="meet-cred-block">
+          <h3>Recognition &amp; Experience</h3>
+          <ul className="meet-recog-list">
+            <li><Briefcase aria-hidden="true" strokeWidth={1.4} />{recognition[0]}</li>
+            <li><Building2 aria-hidden="true" strokeWidth={1.4} />{recognition[1]}</li>
+            <li><Globe2 aria-hidden="true" strokeWidth={1.4} />{recognition[2]}</li>
+            <li><Award aria-hidden="true" strokeWidth={1.4} />{recognition[3]}</li>
+          </ul>
         </div>
         <div className="meet-continuing">
-          <h3>Continuing My Own Development</h3>
-          <div className="prose">
-            <p>One of the most meaningful chapters in my learning journey has been my work within the regenerative development community associated with Carol Sanford.</p>
-            <p>Over several years, I immersed myself in approaches that challenged conventional thinking about leadership, organizations, and how living systems develop.</p>
-            <p>That experience continues to shape how I work today. Because no matter how much experience we accumulate, <strong>I believe our own development should never stop.</strong></p>
+          <img src={janetCity.url} alt="Janet Macaluso overlooking a city skyline" loading="lazy" />
+          <div>
+            <Sprout className="meet-continuing-icon" aria-hidden="true" strokeWidth={1.4} />
+            <h3>Continuing My Own Development</h3>
+            <div className="prose">
+              <p>One of the most meaningful chapters in my learning journey has been my work within the regenerative development community associated with Carol Sanford.</p>
+              <p>Over several years, I immersed myself in approaches that challenged conventional thinking about leadership, organizations, and how living systems develop.</p>
+              <p>That experience continues to shape how I work today. Because no matter how much experience we accumulate, <strong>I believe our own development should never stop.</strong></p>
+            </div>
           </div>
         </div>
       </div></section>
