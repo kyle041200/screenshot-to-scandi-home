@@ -784,3 +784,28 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .meet-cred-block { margin-bottom: 44px; }
   .meet-credentials .meet-continuing { gap: 28px; padding-top: 40px; }
 }
+
+/* Articles & Insights */
+.articles-section { padding-block: 76px 108px; }
+.articles-section h1 { margin: 0 0 58px; max-width: 760px; font-size: clamp(42px, 4.5vw, 62px); line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; }
+.articles-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 58px 28px; }
+.article-card { min-width: 0; border-bottom: 1px solid var(--border); }
+.article-card-image { display: block; width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; background: var(--ivory); }
+.article-card-copy { padding: 27px 2px 30px; }
+.article-card h2 { margin: 0; font-size: 25px; line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; }
+.article-card p { margin: 17px 0 0; color: var(--muted-foreground); font-size: 14px; line-height: 1.8; }
+@media (max-width: 1000px) {
+  .articles-section { padding-block: 60px 82px; }
+  .articles-grid { gap: 46px 22px; }
+  .article-card h2 { font-size: 21px; }
+}
+@media (max-width: 760px) {
+  .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .articles-section { padding-block: 44px 64px; }
+  .articles-section h1 { margin-bottom: 36px; font-size: 38px; }
+  .articles-grid { grid-template-columns: 1fr; gap: 38px; }
+  .article-card-copy { padding-block: 22px 26px; }
+  .article-card h2 { font-size: 24px; }
+}

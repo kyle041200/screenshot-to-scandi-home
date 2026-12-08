@@ -4,7 +4,7 @@ import { ArrowUpRight, BookOpen, ChevronDown, Download, Library, Mail, Menu, Use
 import { Button } from "@/components/ui/button";
 
 const resourceItems = [
-  { title: "Articles & Insights", description: "Fresh perspectives on leadership, change, and regenerative thinking.", icon: BookOpen },
+  { title: "Articles & Insights", description: "Fresh perspectives on leadership, change, and regenerative thinking.", icon: BookOpen, to: "/articles" as const },
   { title: "Free Leadership Tools", description: "Self-assessments, reflection exercises, and practical resources.", icon: Download, to: "/free-leadership-tools" as const },
   { title: "Resource Library", description: "Request access to individual assessments and reflection tools.", icon: Library, to: "/resource-library" as const },
   { title: "Videos & Learning", description: "Short lessons and conversations exploring leadership beyond business as usual.", icon: Video },

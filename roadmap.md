@@ -42,4 +42,5 @@
 - [x] Build the four-resource library with the supplied graphics and an individual first-name/email request form for each tool.
 - [x] Store each request with its resource type and verify all four forms end to end; automated test rows were removed afterward.
 - [x] Connect the resource menu and four Free Leadership Tools buttons to the matching sections.
+- [x] Build the Articles page with six placeholder posts in a three-column grid and connect it to the resources menu.
 - [ ] Add owner email notifications for resource requests — waiting for a paid email plan and verified sending domain.
