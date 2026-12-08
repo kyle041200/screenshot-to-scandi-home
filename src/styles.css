@@ -300,7 +300,9 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .approach-summary { font-family: var(--font-display); font-size: 25px; line-height: 1.6; max-width: 850px; margin: 35px auto 0; text-align: center; }
 .approach-outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 50px; margin-block: 48px; }
 .approach-outcomes article { border-top: 1px solid var(--border); padding-block: 30px; }
-.approach-outcomes h3 { font-size: 22px; line-height: 1.45; margin-bottom: 15px; }
+.approach-outcomes h3 { font-size: 22px; line-height: 1.45; margin-bottom: 15px; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 13px; }
+.approach-outcomes h3 svg { width: 21px; height: 21px; margin-top: 5px; flex-shrink: 0; color: var(--primary); }
+.approach-direction { display: block; width: min(290px, 72%); margin: 44px auto 0; }
 .my-approach-page .approach-book h2 { max-width: 1050px; font-size: 48px; line-height: 1.25; margin-bottom: 28px; }
 .approach-book-intro { max-width: 720px; }
 .approach-book-questions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-block: 46px; padding-block: 30px; border-block: 1px solid var(--border); }

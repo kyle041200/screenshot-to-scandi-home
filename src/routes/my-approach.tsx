@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, GitBranch, Leaf, MessageCircle, Network, Waypoints } from "lucide-react";
+import { ArrowUpRight, Compass, Eye, GitBranch, Leaf, MessageCircle, MessagesSquare, Network, Sprout, Users, Waypoints, Wind } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteHeader } from "@/components/site-header";
@@ -9,6 +9,7 @@ import bookCover from "@/assets/book-cover.png.asset.json";
 import janet from "@/assets/janet.asset.json";
 import janetCity from "@/assets/janet-city.jpg.asset.json";
 import selfSystemsModel from "@/assets/self-and-systems-model.png.asset.json";
+import differentDirection from "@/assets/different-direction.png.asset.json";
 
 export const Route = createFileRoute("/my-approach")({
   head: () => ({ meta: [
@@ -52,12 +53,12 @@ const disciplines = [
 ];
 
 const possibilities = [
-  { title: "See What Others Miss", description: "Recognize hidden patterns, challenge assumptions, and uncover new opportunities." },
-  { title: "Lead Through Complexity", description: "Develop greater discernment, adaptability, and clarity when facing uncertainty." },
-  { title: "Move Beyond Reactivity", description: "Recognize automatic habits and develop more intentional ways of responding." },
-  { title: "Navigate Difficult Conversations", description: "Strengthen your awareness of language, commitments, emotions, and interpersonal dynamics." },
-  { title: "Develop Collective Capability", description: "Help teams think more systemically, collaborate across boundaries, and take greater ownership." },
-  { title: "Create More Meaningful Impact", description: "Align personal development with the needs and potential of the people, organizations, and systems you serve." },
+  { title: "See What Others Miss", icon: Eye, description: "Recognize hidden patterns, challenge assumptions, and uncover new opportunities." },
+  { title: "Lead Through Complexity", icon: Compass, description: "Develop greater discernment, adaptability, and clarity when facing uncertainty." },
+  { title: "Move Beyond Reactivity", icon: Wind, description: "Recognize automatic habits and develop more intentional ways of responding." },
+  { title: "Navigate Difficult Conversations", icon: MessagesSquare, description: "Strengthen your awareness of language, commitments, emotions, and interpersonal dynamics." },
+  { title: "Develop Collective Capability", icon: Users, description: "Help teams think more systemically, collaborate across boundaries, and take greater ownership." },
+  { title: "Create More Meaningful Impact", icon: Sprout, description: "Align personal development with the needs and potential of the people, organizations, and systems you serve." },
 ];
 
 function MyApproach() {
@@ -135,7 +136,8 @@ function MyApproach() {
 
       <section className="section approach-possibilities" aria-labelledby="possibilities-title"><div className="page-width">
         <div className="approach-editorial-layout"><h2 id="possibilities-title">What Becomes Possible When You Think Differently?</h2><div className="prose"><p>The value of development isn't measured by how many frameworks you learn.</p><p>It's reflected in how your capabilities evolve and what becomes possible through your leadership.</p><p>Our work is designed to help you:</p></div></div>
-        <div className="approach-outcomes">{possibilities.map(possibility => <article key={possibility.title}><h3>{possibility.title}</h3><p className="prose">{possibility.description}</p></article>)}</div>
+        <div className="approach-outcomes">{possibilities.map(possibility => <article key={possibility.title}><h3><possibility.icon aria-hidden="true" strokeWidth={1.4} />{possibility.title}</h3><p className="prose">{possibility.description}</p></article>)}</div>
+        <img className="approach-direction" src={differentDirection.url} alt="Different Direction" width={566} height={52} />
         <p className="approach-summary">Not simply becoming a better version of who you were—but developing the capacity to become who your next chapter requires.</p>
       </div></section>
 
