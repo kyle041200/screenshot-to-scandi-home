@@ -231,6 +231,7 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .work-program { color: var(--primary); font-family: var(--font-display); font-size: 18px; }
 .work-community { background: var(--ivory); }
 .work-community .work-program, .work-community .work-offering-icon { color: var(--brand-blue); }
+.work-community-photo { display: block; width: 100%; height: auto; margin-top: 46px; }
 .work-offering-copy .prose p:first-child { color: var(--foreground); font-size: 17px; }
 .work-fit { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
 .work-fit h3 { font-family: var(--font-sans); font-size: 14px; font-weight: 600; margin-bottom: 18px; }
@@ -264,6 +265,7 @@ button,a { -webkit-tap-highlight-color: transparent; }
   .work-offering-layout { grid-template-columns: 1fr; gap: 32px; }
   .work-offering h2 { font-size: 33px; margin-top: 22px; }
   .work-program { font-size: 16px; }
+  .work-community-photo { margin-top: 30px; }
   .work-offering-copy .prose p:first-child { font-size: 15px; }
   .work-fit li { font-size: 13px; }
   .work-closing { font-size: 17px; }

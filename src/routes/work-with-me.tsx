@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { SiteHeader, goToSection } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import janet from "@/assets/janet.asset.json";
+import janetSpeaking from "@/assets/janet-speaking.jpg.asset.json";
 
 export const Route = createFileRoute("/work-with-me")({
   head: () => ({ meta: [
@@ -66,7 +67,7 @@ function WorkWithMe() {
       </div></section>
 
       <section className="section work-offering work-community" id="community" aria-labelledby="community-title"><div className="page-width work-offering-layout">
-        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p></div>
+        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p><img className="work-community-photo" src={janetSpeaking.url} alt="Janet Macaluso speaking on stage at a leadership event" width={1086} height={724} loading="lazy" /></div>
         <div className="work-offering-copy"><div className="prose">
           <p>Even the most accomplished leaders benefit from a community that challenges their thinking and expands their perspective.</p>
           <p>Being &amp; Becoming™ brings together ambitious executives, change-makers, and development-minded professionals who want to explore what it means to lead differently.</p>
