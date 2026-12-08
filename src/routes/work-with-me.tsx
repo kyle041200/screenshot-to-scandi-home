@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import janet from "@/assets/janet.asset.json";
 import janetSpeaking from "@/assets/janet-speaking.jpg.asset.json";
 import teamTransformation from "@/assets/team-transformation.jpg.asset.json";
+import janetWorkshop from "@/assets/janet-workshop.jpg.asset.json";
 
 export const Route = createFileRoute("/work-with-me")({
   head: () => ({ meta: [
@@ -51,7 +52,7 @@ function WorkWithMe() {
       </div></nav>
 
       <section className="section work-offering" id="executive" aria-labelledby="executive-title"><div className="page-width work-offering-layout">
-        <div className="work-offering-heading"><UserRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="executive-title">Become the Leader Your Next Chapter Demands.</h2><p className="work-program">Best Future Self Now™</p></div>
+        <div className="work-offering-heading"><UserRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="executive-title">Become the Leader Your Next Chapter Demands.</h2><p className="work-program">Best Future Self Now™</p><img className="work-offering-photo" src={janetSpeaking.url} alt="Janet Macaluso speaking on stage at a leadership event" width={1086} height={724} loading="lazy" /></div>
         <div className="work-offering-copy"><div className="prose">
           <p>You've accomplished a great deal. But what brought you here may not be what takes you forward.</p>
           <p>Perhaps you're stepping into a bigger role, navigating a career transition, seeking greater influence, or questioning what your next meaningful contribution could look like.</p>
@@ -68,7 +69,7 @@ function WorkWithMe() {
       </div></section>
 
       <section className="section work-offering work-community" id="community" aria-labelledby="community-title"><div className="page-width work-offering-layout">
-        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p><img className="work-offering-photo" src={janetSpeaking.url} alt="Janet Macaluso speaking on stage at a leadership event" width={1086} height={724} loading="lazy" /></div>
+        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p><img className="work-offering-photo" src={janetWorkshop.url} alt="Nine workshop participants standing together and smiling in a conference space" width={1024} height={768} loading="lazy" /></div>
         <div className="work-offering-copy"><div className="prose">
           <p>Even the most accomplished leaders benefit from a community that challenges their thinking and expands their perspective.</p>
           <p>Being &amp; Becoming™ brings together ambitious executives, change-makers, and development-minded professionals who want to explore what it means to lead differently.</p>
