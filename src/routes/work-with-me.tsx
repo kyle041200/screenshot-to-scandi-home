@@ -7,6 +7,7 @@ import { SiteHeader, goToSection } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import janet from "@/assets/janet.asset.json";
 import janetSpeaking from "@/assets/janet-speaking.jpg.asset.json";
+import teamTransformation from "@/assets/team-transformation.jpg.asset.json";
 
 export const Route = createFileRoute("/work-with-me")({
   head: () => ({ meta: [
@@ -67,7 +68,7 @@ function WorkWithMe() {
       </div></section>
 
       <section className="section work-offering work-community" id="community" aria-labelledby="community-title"><div className="page-width work-offering-layout">
-        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p><img className="work-community-photo" src={janetSpeaking.url} alt="Janet Macaluso speaking on stage at a leadership event" width={1086} height={724} loading="lazy" /></div>
+        <div className="work-offering-heading"><UsersRound className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="community-title">Grow Beyond What You Thought Possible. Together.</h2><p className="work-program">Being &amp; Becoming™</p><img className="work-offering-photo" src={janetSpeaking.url} alt="Janet Macaluso speaking on stage at a leadership event" width={1086} height={724} loading="lazy" /></div>
         <div className="work-offering-copy"><div className="prose">
           <p>Even the most accomplished leaders benefit from a community that challenges their thinking and expands their perspective.</p>
           <p>Being &amp; Becoming™ brings together ambitious executives, change-makers, and development-minded professionals who want to explore what it means to lead differently.</p>
@@ -86,7 +87,7 @@ function WorkWithMe() {
       </div></section>
 
       <section className="section work-offering" id="transformation" aria-labelledby="transformation-title"><div className="page-width work-offering-layout">
-        <div className="work-offering-heading"><Network className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="transformation-title">Transform How Your Team Thinks, Collaborates, and Creates Results.</h2><p className="work-program">Beyond Business as Usual</p></div>
+        <div className="work-offering-heading"><Network className="work-offering-icon" strokeWidth={1.2} aria-hidden="true" /><h2 id="transformation-title">Transform How Your Team Thinks, Collaborates, and Creates Results.</h2><p className="work-program">Beyond Business as Usual</p><img className="work-offering-photo" src={teamTransformation.url} alt="A large group of workshop participants gathered together for a photograph" width={1008} height={778} loading="lazy" /></div>
         <div className="work-offering-copy"><div className="prose">
           <p>Your organization has ambitious goals. But does your leadership team have the collective capabilities to achieve them?</p>
           <p>When teams operate in silos, react rather than anticipate, or struggle to turn strategic ambitions into meaningful action, another workshop or leadership playbook may not be enough.</p>
