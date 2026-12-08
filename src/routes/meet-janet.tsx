@@ -8,6 +8,7 @@ import { SiteFooter } from "@/components/site-footer";
 import billReed from "@/assets/bill-reed.webp.asset.json";
 import bookCover from "@/assets/book-cover.png.asset.json";
 import janet from "@/assets/janet.asset.json";
+import janetPortrait from "@/assets/janet-portrait.jpg.asset.json";
 
 export const Route = createFileRoute("/meet-janet")({
   head: () => ({ meta: [
@@ -125,26 +126,36 @@ function MeetJanet() {
         </details>
       </section>
 
-      <section className="section meet-philosophy" aria-labelledby="philosophy-title"><div className="page-width approach-editorial-layout">
-        <div className="meet-sticky-col">
-          <h2 id="philosophy-title">We Develop Ourselves on Behalf of Something Greater.</h2>
-          <figure className="meet-photo-placeholder meet-photo-placeholder-light" aria-label="Placeholder for portrait of Janet in dialogue">
-            <Camera aria-hidden="true" strokeWidth={1.3} />
-            <figcaption><span>Photo placeholder</span>Authentic photograph of Janet reflecting her warm, thoughtful coaching presence</figcaption>
+      <section className="section meet-philosophy" aria-labelledby="philosophy-title"><div className="page-width">
+        <h2 id="philosophy-title" className="meet-philosophy-title">We Develop Ourselves on Behalf of Something Greater.</h2>
+        <div className="meet-philosophy-grid">
+          <figure className="meet-philosophy-visual">
+            <img src={janetPortrait.url} alt="Janet Macaluso, founder of Learning2LEAD" loading="lazy" />
+            <figcaption className="meet-philosophy-panel">Developing capacity rather than dependency.</figcaption>
           </figure>
+          <div className="meet-philosophy-copy">
+            <div className="prose meet-philosophy-group">
+              <p>I've come to believe that leadership development is about far more than improving individual performance.</p>
+            </div>
+            <p className="meet-philosophy-statement">We don't lead in isolation.</p>
+            <div className="prose meet-philosophy-group">
+              <p>We lead people, influence organizations, serve customers, shape communities, and contribute to systems much larger than ourselves.</p>
+              <p>That means our own development and the development of those systems are deeply connected.</p>
+              <p>I call this <strong className="meet-philosophy-highlight">Self AND Systems development</strong>.</p>
+            </div>
+            <div className="prose meet-philosophy-group">
+              <p>Instead of starting only with what you need to improve about yourself, we explore what the people and systems you serve are seeking to become—and how your leadership must develop to support that future.</p>
+              <p>This is the heart of my regenerative approach.</p>
+            </div>
+            <div className="prose meet-philosophy-group">
+              <p>It's also why I believe in developing capacity rather than dependency.</p>
+              <p>I don't want to be the person who always has the answer.</p>
+              <p>I want to help you develop the discernment, courage, awareness, and capabilities to discover possibilities you couldn't previously see.</p>
+            </div>
+          </div>
         </div>
-        <div className="prose">
-          <p>I've come to believe that leadership development is about far more than improving individual performance.</p>
-          <p>We don't lead in isolation.</p>
-          <p>We lead people, influence organizations, serve customers, shape communities, and contribute to systems much larger than ourselves.</p>
-          <p>That means our own development and the development of those systems are deeply connected.</p>
-          <p>I call this <strong>Self AND Systems development</strong>.</p>
-          <p>Instead of starting only with what you need to improve about yourself, we explore what the people and systems you serve are seeking to become—and how your leadership must develop to support that future.</p>
-          <p>This is the heart of my regenerative approach.</p>
-          <p>It's also why I believe in developing capacity rather than dependency.</p>
-          <p>I don't want to be the person who always has the answer.</p>
-          <p>I want to help you develop the discernment, courage, awareness, and capabilities to discover possibilities you couldn't previously see.</p>
-          <p className="approach-emphasis">The most meaningful measure of our work isn't how much you need me. It's what becomes possible because of the capabilities you've developed.</p>
+        <div className="meet-philosophy-closing">
+          <blockquote>The most meaningful measure of our work isn't how much you need me. It's what becomes possible because of the capabilities you've developed.</blockquote>
           <div className="meet-action"><Button variant="text" asChild><Link to="/my-approach">Explore My Approach <ArrowRight /></Link></Button></div>
         </div>
       </div></section>
