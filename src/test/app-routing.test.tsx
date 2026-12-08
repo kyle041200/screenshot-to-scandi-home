@@ -49,4 +49,9 @@ describe("App routing", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/articles").at(-1)?.routeId).toBe("/articles");
   });
+
+  it("matches an individual article page under /articles", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/articles/leading-when-the-old-answers-no-longer-work").at(-1)?.routeId).toBe("/articles_/$slug");
+  });
 });

@@ -44,3 +44,5 @@
 - [x] Connect the resource menu and four Free Leadership Tools buttons to the matching sections.
 - [x] Build the Articles page with six placeholder posts in a three-column grid and connect it to the resources menu.
 - [ ] Add owner email notifications for resource requests — waiting for a paid email plan and verified sending domain.
+- [x] Mock up a readable article page with placeholder copy and image, reachable from every article card.
+- [ ] Replace the placeholder article text and graphics with final drafts — waiting for Janet's articles.

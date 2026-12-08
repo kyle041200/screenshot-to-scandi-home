@@ -17,6 +17,7 @@ import { Route as MyApproachRouteImport } from './routes/my-approach'
 import { Route as ResourceLibraryRouteImport } from './routes/resource-library'
 import { Route as TheBookRouteImport } from './routes/the-book'
 import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
+import { Route as ArticlesSlugRouteImport } from './routes/articles_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +59,11 @@ const WorkWithMeRoute = WorkWithMeRouteImport.update({
   path: '/work-with-me',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles_/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/resource-library': typeof ResourceLibraryRoute
   '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/resource-library': typeof ResourceLibraryRoute
   '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/resource-library': typeof ResourceLibraryRoute
   '/the-book': typeof TheBookRoute
   '/work-with-me': typeof WorkWithMeRoute
+  '/articles_/$slug': typeof ArticlesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/resource-library'
     | '/the-book'
     | '/work-with-me'
+    | '/articles/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/resource-library'
     | '/the-book'
     | '/work-with-me'
+    | '/articles/$slug'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/resource-library'
     | '/the-book'
     | '/work-with-me'
+    | '/articles_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   ResourceLibraryRoute: typeof ResourceLibraryRoute
   TheBookRoute: typeof TheBookRoute
   WorkWithMeRoute: typeof WorkWithMeRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkWithMeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles_/$slug': {
+      id: '/articles_/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResourceLibraryRoute: ResourceLibraryRoute,
   TheBookRoute: TheBookRoute,
   WorkWithMeRoute: WorkWithMeRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
