@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowUpRight, Compass, Eye, GitBranch, Leaf, MessageCircle, MessagesSquare, Network, Sprout, Users, Waypoints, Wind } from "lucide-react";
+import { ArrowUpRight, Compass, Eye, GitBranch, Leaf, MessageCircle, MessagesSquare, Network, Sprout, Trees, Users, Waypoints, Wind } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { SiteHeader } from "@/components/site-header";
@@ -49,6 +49,11 @@ const disciplines = [
     "Learning something new isn't necessarily the same as developing the capacity to think differently.",
     "Drawing on adult development theory, developmental reflection, and organization development, we explore how leaders can evolve beyond familiar patterns and expand their ability to navigate complexity.",
     "This takes practice, reflection, and the willingness to learn—and unlearn.",
+  ] },
+  { title: "Regenerative Development & Living Systems", icon: Trees, promise: "Contribute to the health of the whole.", paragraphs: [
+    "Regenerative development asks a different question than conventional improvement: not how do we do less harm, but how do we contribute to the health and evolution of the living systems we're part of?",
+    "Drawing on living-systems thinking and the work of those who have shaped this field, we explore the place, purpose, and potential of the systems you influence—what they are becoming, and what they need from your leadership.",
+    "It is a reminder that meaningful transformation begins when we look beyond isolated problems and understand the larger systems we're part of.",
   ] },
 ];
 
@@ -128,7 +133,7 @@ function MyApproach() {
       <section className="section approach-methodology" aria-labelledby="methodology-title"><div className="page-width">
         <div className="approach-editorial-layout approach-methodology-intro"><h2 id="methodology-title">Modern Science.<br />Ancient Wisdom.<br />New Possibilities.</h2><div className="prose"><p>My DevelopmentALL™ approach brings together decades of experience in executive leadership, organization development, coaching, and regenerative practices.</p><p>It draws on several complementary disciplines to help leaders move beyond acquiring information toward developing deeper capabilities.</p></div></div>
         <div className="approach-disciplines">{disciplines.map(discipline => <article className="approach-discipline" key={discipline.title}>
-          <div className="approach-discipline-heading"><discipline.icon aria-hidden="true" strokeWidth={1.3} /><h3>{discipline.title}</h3></div>
+          <div className="approach-discipline-heading"><span className="approach-discipline-icon"><discipline.icon aria-hidden="true" strokeWidth={1.3} /></span><h3>{discipline.title}</h3></div>
           <div className="prose"><p className="approach-emphasis">{discipline.promise}</p>{discipline.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
         </article>)}</div>
         <p className="approach-summary">Together, these approaches form a developmental process grounded in real challenges, not hypothetical exercises.</p>
